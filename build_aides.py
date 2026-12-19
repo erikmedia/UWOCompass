@@ -59,6 +59,8 @@ def build(xlsx, out):
     data = {
         "aides": table(read_sheet(xlsx, "All Aides Master Roster"), "Aide Name"),
     }
+    for aide in data["aides"]:
+        aide.pop("Owned?", None)  # one player's own tracker: not part of the list
     out.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return data
 

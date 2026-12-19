@@ -26,7 +26,7 @@ HELP = """How to use Quests
 
 SOURCE_URL = "https://gvdb.mydns.jp/db/module/Default/action/DefaultIndex"
 DISCLAIMER = ('Quest details are translated from the Japanese site '
-              '<a href="%s">大航海時代DB (gvdb.mydns.jp, login required)</a> and may not be correct. '
+              '<a href="%s">大航海時代DB (gvdb.mydns.jp)</a> and may not be correct. '
               'Check the original if something looks wrong.') % SOURCE_URL
 
 

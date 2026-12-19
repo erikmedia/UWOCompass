@@ -10,7 +10,7 @@ Get the latest version from [Releases](https://github.com/erikmedia/UWOCompass/r
 
 Put the app in a folder of its own: it saves its settings next to itself.
 
-Landing points are included. Quest and aide lists are **not** included, so those two tabs stay empty until you add data. You build it from the source (see Running), then copy `quests.db` or `aides.json` into a `data` folder next to the downloaded app.
+Quests, landing points and aides are included. A `data` folder next to the app, if you make one, is used instead of the built-in files.
 
 The map builds on UWONavi by Lokkedian, a re-creation of GVONavi. The digit reading and map math are ported from their code, and the map and digit images are theirs.
 
@@ -59,11 +59,11 @@ Linux:
 
 Linux also needs `xdotool` and an X11 session, or XWayland with the game running under it (e.g. `sudo apt install xdotool`). If Qt says it cannot load the "xcb" platform plugin, install `libxcb-cursor0`. Under Wayland the screen grab can come back black; an X11 (Xorg) session is the safe choice. The coordinate strip must not be covered by another window.
 
-Quest data (not included; names stay in Japanese without your own `data/translations.json`): download `quests.csv` and `towns.csv` from gvdb.mydns.jp (login required), put them in `data/raw/` (`discovery_items.csv` is optional), then build the database:
+Quest data is included in `data/quests.db`. To rebuild it, download `quests.csv` and `towns.csv` from gvdb.mydns.jp, put them in `data/raw/` (`discovery_items.csv` is optional; names stay in Japanese without your own `data/translations.json`), then run:
 
     python build_db.py
 
-Aide list (not included): put your own `aides.xlsx` in `data/raw/` (the sheet layout it must follow is in `build_aides.py`), then run `python build_aides.py`.
+The aide list is included in `data/aides.json`. To use your own, put `aides.xlsx` in `data/raw/` (the sheet layout it must follow is in `build_aides.py`), then run `python build_aides.py`.
 
 Landing points are included in `data/land.json`. To rebuild them, put the wiki region tables in `data/raw/land_tables.json`, then run `python build_land.py`. Text is from the [Uncharted Waters Wiki](https://unchartedwaters.fandom.com/wiki/Land_Areas), CC-BY-SA. To see a point's map, save the picture from its wiki page into `data/land_maps/`, named after the page (for example `British Isles South Coast.png`).
 
@@ -78,6 +78,8 @@ Run the tests with `python -m unittest discover tests`.
 ## Credits
 
 - UWONavi by Lokkedian (https://github.com/Lokkedian/UWONavi), GPL-3.0. UWOCompass is a modified version of it (changed in 2026) and is GPL-3.0 too; see LICENSE.
-- Quest and town data from gvdb.mydns.jp. The data is not included in this repository.
+- Quest and town data in `data/quests.db` from [gvdb.mydns.jp](https://gvdb.mydns.jp/db/module/Default/action/DefaultIndex), translated from Japanese.
+- Aide list in `data/aides.json` from a community spreadsheet.
+- The quest and aide data belong to their authors and are not covered by the GPL. If you are an author and want yours removed or credited differently, open an issue.
 - Landing point text in `data/land.json` from the [Uncharted Waters Wiki](https://unchartedwaters.fandom.com/wiki/Land_Areas), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), reformatted into JSON; that file stays under the same licence.
 - Uncharted Waters Online belongs to its owners; this is an unofficial fan tool.

@@ -41,6 +41,8 @@ htmlcov/
 # local data and env
 data/*
 !data/land.json
+!data/quests.db
+!data/aides.json
 UWOCompass.state
 quests_done.json*
 aide_tiers.json*

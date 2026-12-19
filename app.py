@@ -11,7 +11,7 @@ from map_tab import MapTab
 from paths import APP_DIR, find, restore_library_path
 from quest_tab import QuestTab
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 REPO = "erikmedia/UWOCompass"
 
 
@@ -22,14 +22,15 @@ class MainWindow(QMainWindow):
         self.setWindowIcon(QIcon(str(find(APP_DIR, "icon.ico"))))
         self.map = MapTab()
         land = LandTab(find(APP_DIR, "data/land.json"), APP_DIR / "data" / "land_maps")
-        self.quests = QuestTab(str(APP_DIR / "data" / "quests.db"), str(APP_DIR / "quests_done.json"), land.points)
+        self.quests = QuestTab(str(find(APP_DIR, "data/quests.db")), str(APP_DIR / "quests_done.json"), land.points)
         self.tabs = QTabWidget()
         self.tabs.addTab(self.map, "Map")
         self.tabs.addTab(self.quests, "Quests")
         self.tabs.addTab(land, "Landing Points")
         towns = self.quests.places.towns if hasattr(self.quests, "places") else {}
-        aides = AidesTab(APP_DIR / "data" / "aides.json", APP_DIR / "aide_tiers.json", towns)
+        aides = AidesTab(find(APP_DIR, "data/aides.json"), APP_DIR / "aide_tiers.json", towns)
         self.tabs.addTab(aides, "Aides")
+        self.aides = aides
         aides.pinRequested.connect(self.show_pin)
         self.quests.pinRequested.connect(self.show_pin)
         land.pinRequested.connect(self.show_pin)
@@ -61,7 +62,9 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     window = MainWindow()
     if "--selftest" in sys.argv:  # build check: packed images load; on Windows, pywin32 is packed
-        ok = window.map.load_error is None and bool(window.tabs.widget(2).points) and (
+        loaded = (window.tabs.widget(2).points and hasattr(window.quests, "places")
+                  and hasattr(window.aides, "table"))  # the packed data opened
+        ok = window.map.load_error is None and bool(loaded) and (
             sys.platform != "win32" or window.map.game.backend.problem() is None)
         window.close()
         sys.exit(0 if ok else 1)

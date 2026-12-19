@@ -133,6 +133,11 @@ class AidesTest(unittest.TestCase):
             tab.search.setText(text)
             self.assertEqual(f"{shown} of 2", tab.count.text(), text)
 
+    def test_owned_tracker_is_not_imported(self):
+        data = json.loads(self.make_json().read_text(encoding="utf-8"))
+        self.assertTrue(data["aides"])
+        self.assertFalse(any("Owned?" in aide for aide in data["aides"]))
+
     def test_stacked_tables_stay_separate(self):
         rows = [{"B": "Playstyle", "C": "Budget"}, {"B": "Adventure", "C": "F2P"}, {"B": "Full builds"},
                 {"B": "Roster Build", "C": "Slot 1 (Active)"}, {"B": "F2P", "C": "Mei"}]
