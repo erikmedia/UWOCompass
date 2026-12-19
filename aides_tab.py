@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit,
-                               QPlainTextEdit, QPushButton, QSplitter, QTableWidget, QTableWidgetItem,
+from PySide6.QtWidgets import (QAbstractItemView, QComboBox, QHeaderView, QLabel, QLineEdit,
+                               QPlainTextEdit, QPushButton, QTableWidget, QTableWidgetItem,
                                QVBoxLayout, QWidget)
 
 COLUMNS = ["Aide Name", "Tier", "Source", "Category", "Best Duty"]
@@ -24,6 +24,8 @@ HELP = """How to use Aides
 • Click an aide to see its details here. "Show ... on map" appears
   when the list names its hiring city.
 • Change a tier from its dropdown. "Reset tiers" puts the original ones back."""
+
+from flow import FlowLayout, Splitter
 
 
 def make_table(columns, rows, name):
@@ -98,12 +100,12 @@ class AidesTab(QWidget):
         self.tiers = TIERS + sorted({a["Tier"] for a in self.aides} - set(TIERS))
         self.boosts = [skill_boosts(a) for a in self.aides]
 
-        bar = QHBoxLayout()
+        bar = FlowLayout()
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search name, skill, port, language (use ; between several)")
         self.search.setAccessibleName("Search aides")
         self.search.textChanged.connect(self.apply_filters)
-        bar.addWidget(self.search, 1)
+        bar.addWidget(self.search)
         self.combos = {}
         for key in FILTERS:
             values = self.tiers if key == "Tier" else sorted({a.get(key, "") for a in self.aides} - {""})
@@ -147,7 +149,7 @@ class AidesTab(QWidget):
         self.detail.setAccessibleName("Aide details")
         self.detail.setPlaceholderText(HELP)
         self.table.itemSelectionChanged.connect(self.show_selected)
-        splitter = QSplitter()
+        splitter = Splitter()
         splitter.addWidget(self.table)
         side = QWidget()
         column = QVBoxLayout(side)

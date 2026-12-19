@@ -2,15 +2,20 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
+
+from PIL import Image
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from PySide6.QtWidgets import QApplication  # noqa: E402
+from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 import map_tab  # noqa: E402
 from core import Course  # noqa: E402
+from land_tab import LandTab  # noqa: E402
+from settings_tab import SettingsTab  # noqa: E402
 
 app = QApplication.instance() or QApplication([])
 
@@ -37,15 +42,85 @@ class MapSwitchTest(unittest.TestCase):
             self.addCleanup(tab.shutdown)
             tab.map.view.center_on(100, 100)
             offset, colour = tab.map.view.offset_x, tab.map.image.tobytes()
-            tab.map_button.click()
+            self.assertIsNone(tab.select_map("dark"))
             self.assertNotEqual(tab.map.image.tobytes(), colour)
-            self.assertEqual((tab.map.view.offset_x, tab.map_button.text()), (offset, "Colour map"))
+            self.assertEqual(tab.map.view.offset_x, offset)
             again = map_tab.MapTab(folder)
             self.addCleanup(again.shutdown)
             self.assertEqual(again.map.image.tobytes(), tab.map.image.tobytes())
-            again.map_button.click()
+            self.assertIsNone(again.select_map("colour"))
             self.assertEqual(again.map.image.tobytes(), colour)
 
+    def test_old_dark_choice_is_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "UWOCompass.state").write_text('{"dark_map": true}')
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            self.assertEqual(tab.current_map, "dark")
+
+    def test_add_and_remove_your_own_map(self):
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as downloads:
+            good, square, junk = (Path(downloads, n) for n in ("New world.png", "square.png", "junk.png"))
+            Image.new("RGB", (2048, 1024), (1, 2, 3)).save(good)
+            Image.new("RGB", (500, 500)).save(square)
+            junk.write_bytes(b"not a picture")
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            settings = SettingsTab(tab, "9.9", "a/b")
+            for bad in (square, junk):
+                self.assertTrue(tab.add_map(bad), bad)
+            self.assertFalse(tab.maps_dir.exists() and list(tab.maps_dir.iterdir()))
+            self.assertIsNone(tab.add_map(good))
+            good.unlink()  # the app keeps its own copy
+            again = map_tab.MapTab(folder)
+            self.addCleanup(again.shutdown)
+            self.assertEqual((again.current_map, again.map.image.size), ("New world.png", (2048, 1024)))
+            settings.refresh()
+            self.assertEqual((settings.maps.currentText(), settings.remove_button.isEnabled()), ("New world", True))
+            with mock.patch.object(QMessageBox, "exec", return_value=QMessageBox.No):
+                settings.remove_button.click()
+            self.assertEqual(tab.current_map, "New world.png")
+            with mock.patch.object(QMessageBox, "exec", return_value=QMessageBox.Yes):
+                settings.remove_button.click()
+            self.assertEqual((tab.current_map, settings.maps.count()), ("colour", 2))
+            self.assertFalse(settings.remove_button.isEnabled())
+            self.assertFalse((tab.maps_dir / "New world.png").exists())
+            self.assertTrue(tab.remove_map("dark"))
+
+    def test_maps_folder_changed_by_hand(self):
+        with tempfile.TemporaryDirectory() as folder:
+            maps = Path(folder, "maps")
+            maps.mkdir()
+            Image.new("RGB", (500, 500)).save(maps / "square.png")
+            Image.new("RGB", (200, 100)).save(maps / "gone.png")
+            Path(folder, "UWOCompass.state").write_text('{"map": ["not a name"]}')
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            self.assertEqual(tab.current_map, "colour")
+            self.assertIn("twice as wide", tab.select_map("square.png"))
+            self.assertIsNone(tab.select_map("gone.png"))
+            (maps / "gone.png").unlink()
+            self.assertIn("no longer", tab.select_map("gone.png"))
+            self.assertIsNone(tab.remove_map("gone.png"))
+            self.assertEqual(tab.current_map, "colour")
+
+
+class NarrowWindowTest(unittest.TestCase):
+    def test_route_and_landing_point_do_not_force_the_window_larger(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            tab.start_route("A long quest title", [{"place": "Seville", "step": 1, "text": "Search",
+                                                    "at": None, "land": "x"}])
+            self.assertLessEqual(tab.minimumSizeHint().width(), 400)
+        land = LandTab(Path(__file__).resolve().parent.parent / "data" / "land.json", Path("nowhere"))
+        land.resize(420, 470)
+        land.show()
+        self.addCleanup(land.close)
+        for row in range(len(land.points)):
+            land.table.selectRow(row)
+            app.processEvents()
+            self.assertLessEqual(land.minimumSizeHint().height(), 470, land.points[row]["name"])
 
 if __name__ == "__main__":
     unittest.main()

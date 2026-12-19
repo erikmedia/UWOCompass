@@ -26,9 +26,11 @@ Quest routes: pick a quest and press "Follow route on map" (or double-click a st
 
 Aides: click a column header to sort; "Show ... on map" appears when the list names the hiring city.
 
-The bottom bar shows speed (map units per second) and distance sailed since the app opened, with a Reset button.
+The bottom bar shows speed (map units per second) and distance sailed since the app opened.
 
-The bottom bar's "Dark map" / "Colour map" button switches between the two world maps and remembers your choice.
+The **Settings** tab switches between the colour and dark maps, resets the distance and shows About. "Add map…" uses your own picture, copied into a `maps` folder next to the app: it must show the whole world with the same edges as the built-in maps and be twice as wide as it is tall (4096x2048 matches).
+
+The window can be made narrow: rows wrap and side panels stack.
 
 Aides search: separate several skills with `;` to find aides that have all of them.
 

@@ -2,7 +2,9 @@
 import configparser
 import json
 import math
+import os
 import re
+import shutil
 import threading
 import time
 from pathlib import Path
@@ -10,17 +12,20 @@ from pathlib import Path
 from PIL import Image
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QImage, QKeySequence, QPainter, QPen, QPolygonF, QShortcut
-from PySide6.QtWidgets import (QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout,
+from PySide6.QtWidgets import (QDialog, QLabel, QPushButton, QSizePolicy, QVBoxLayout,
                                QWidget)
 
 from capture import CaptureError, GameWindow
 from core import Course, DigitOCR, Odometer, SpeedMeter, Viewport, heading_ray, view_heading
+from flow import FlowLayout
 from paths import APP_DIR, find
 
 DOT_RADIUS = 5
 WRAP_JUMP_FRAC = 0.4
 BACKGROUND = QColor("#0a0a1a")
 DARK_MAP = "BlueBlackMap.png"
+MAP_TYPES = (".png", ".jpg", ".jpeg", ".bmp", ".webp")
+MAX_MAP_WIDTH = 8192  # bigger pictures make the app slow and hungry for memory
 
 # Tk key names (as used in UWOCompass.ini) that Qt spells differently.
 TK_KEYS = {"escape": "Esc", "prior": "PgUp", "next": "PgDown", "minus": "-",
@@ -278,7 +283,8 @@ class MapTab(QWidget):
         self.odometer = Odometer()
         self.game = game or GameWindow()
         self.map_file = cfg.get("Map", "file")
-        self.dark_map = self._load_state().get("dark_map") is True
+        self.maps_dir = self.base_dir / "maps"  # the player's own maps
+        self.current_map = self._saved_map()
         self.ocr = None
         self.dialog = None
         self.route, self.route_title, self.route_index = [], "", 0
@@ -324,12 +330,14 @@ class MapTab(QWidget):
         layout.addWidget(self.map, 1)
 
         self.route_bar = QWidget()
-        row = QHBoxLayout(self.route_bar)
+        row = FlowLayout()  # the buttons drop under the text when narrow
+        self.route_bar.setLayout(row)
         row.setContentsMargins(8, 4, 8, 4)
         self.route_label = QLabel()
         self.route_label.setTextFormat(Qt.PlainText)
         self.route_label.setWordWrap(True)
-        row.addWidget(self.route_label, 1)
+        self.route_label.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)
+        row.addWidget(self.route_label)
         self.back_button = QPushButton("◀ Back")
         self.next_button = QPushButton("Next ▶")
         self.land_button = QPushButton("Landing point")
@@ -347,9 +355,9 @@ class MapTab(QWidget):
         self.info = QWidget()
         self.info.setAttribute(Qt.WA_StyledBackground)
         self.info.setStyleSheet("background: #0a1628;")
-        row = QHBoxLayout(self.info)
+        row = FlowLayout(spacing=32)  # wraps when the window is narrow
+        self.info.setLayout(row)
         row.setContentsMargins(16, 3, 16, 3)
-        row.setSpacing(32)
         self.coord_label = QLabel("Lon: -----   Lat: ----")
         self.coord_label.setStyleSheet("color: #c8d8ff;" + mono)
         self.speed_label = QLabel("Speed: --.-- units/s")
@@ -359,19 +367,6 @@ class MapTab(QWidget):
         self.distance_label = QLabel("Distance: 0 units")
         self.distance_label.setStyleSheet("color: #ffcc66;" + mono)
         row.addWidget(self.distance_label)
-        reset = QPushButton("Reset")
-        reset.setAccessibleName("Reset distance")
-        reset.setFocusPolicy(Qt.TabFocus)  # a click leaves the hotkeys with the map
-        reset.setStyleSheet("color: #c8d8ff; background: #1b2b48; border: 1px solid #5a6f99; "
-                            "border-radius: 3px; padding: 1px 10px;")
-        reset.clicked.connect(self.reset_distance)
-        row.addWidget(reset)
-        row.addStretch()
-        self.map_button = QPushButton("Colour map" if self.dark_map else "Dark map")
-        self.map_button.setFocusPolicy(Qt.TabFocus)
-        self.map_button.setStyleSheet(reset.styleSheet())
-        self.map_button.clicked.connect(self.toggle_map)
-        row.addWidget(self.map_button)
         layout.addWidget(self.info)
         self.info.setVisible(show_coords)
 
@@ -390,28 +385,108 @@ class MapTab(QWidget):
             self.ocr = DigitOCR(nums, noise_threshold)
         except Exception as e:
             return "ERROR loading nums.bmp: {}".format(e)
-        return self._show_map(DARK_MAP if self.dark_map else self.map_file)
+        error = self._show_map(self._map_path(self.current_map))
+        if error and self.current_map != "colour":  # an added map that went bad: fall back
+            self.current_map = "colour"
+            error = self._show_map(self._map_path("colour"))
+        return error
 
-    def _show_map(self, name):
-        """Load a map picture onto the view. Returns an error message or None."""
-        path = find(self.base_dir, name)
-        if not path.exists():
-            return "ERROR: map file '{}' not found (check UWOCompass.ini)".format(name)
+    # -- maps: the two built in, and pictures in the maps folder
+
+    def map_choices(self):
+        """[(key, label)]; an added map's key is its file name."""
         try:
-            self.map.set_image(Image.open(path).convert("RGB"))
+            added = sorted((f.name for f in self.maps_dir.iterdir()
+                            if f.suffix.lower() in MAP_TYPES and f.is_file()), key=str.casefold)
+        except OSError:  # no maps folder, or one we cannot read
+            added = []
+        return [("colour", "Colour"), ("dark", "Dark")] + [(name, Path(name).stem) for name in added]
+
+    def is_added_map(self, key):
+        return key not in ("colour", "dark")
+
+    def _map_path(self, key):
+        if self.is_added_map(key):
+            return self.maps_dir / key
+        return find(self.base_dir, DARK_MAP if key == "dark" else self.map_file)
+
+    def _saved_map(self):
+        state = self._load_state()
+        key = state.get("map", "dark" if state.get("dark_map") is True else "colour")  # dark_map: up to 1.0.1
+        return key if key in [k for k, _ in self.map_choices()] else "colour"  # a list: key may be any JSON
+
+    def _show_map(self, path):
+        """Load a map picture onto the view. Returns an error message or None."""
+        added = path.parent == self.maps_dir
+        if not path.exists():
+            if added:
+                return "'{}' is no longer in the maps folder.".format(path.name)
+            return "ERROR: map file '{}' not found (check UWOCompass.ini)".format(path.name)
+        try:
+            with Image.open(path) as picture:  # closed at once: Windows cannot replace an open file
+                error = self._unfit(picture) if added else None  # may have been copied in by hand
+                if error:
+                    return error
+                self.map.set_image(picture.convert("RGB"))
         except Exception as e:
             return "ERROR loading map: {}".format(e)
         return None
 
-    def toggle_map(self):
-        dark = not self.dark_map
-        error = self._show_map(DARK_MAP if dark else self.map_file)
+    @staticmethod
+    def _unfit(picture):
+        """Why an opened picture cannot be a map, or None."""
+        width, height = picture.size
+        if width > MAX_MAP_WIDTH:
+            return "That picture is too large: {} pixels wide at most.".format(MAX_MAP_WIDTH)
+        if abs(width - 2 * height) > width // 100:
+            return "That picture is {} × {}. A map must be twice as wide as it is tall.".format(width, height)
+        return None
+
+    def select_map(self, key):
+        """Show one of map_choices() and remember it. Returns an error message or None."""
+        error = self._show_map(self._map_path(key))
         if error:
-            self.set_status(error, True)
-            return
-        self.dark_map = dark
-        self.map_button.setText("Colour map" if dark else "Dark map")
-        self._save_state(dark_map=dark)
+            return error
+        self.current_map = key
+        self._save_state(map=key)
+        return None
+
+    def add_map(self, source):
+        """Copy a picture into the maps folder and show it. Returns an error message or None."""
+        source = Path(source)
+        if source.suffix.lower() not in MAP_TYPES or source.name in ("colour", "dark"):
+            return "Choose a PNG, JPG, BMP or WebP picture."
+        try:
+            with Image.open(source) as picture:
+                error = self._unfit(picture)
+                if error:
+                    return error
+                picture.convert("RGB")  # a damaged file fails here, before anything is copied
+            self.maps_dir.mkdir(exist_ok=True)
+            target = self.maps_dir / source.name
+            if source.resolve() != target.resolve():
+                part = target.with_name(target.name + ".part")
+                try:
+                    shutil.copyfile(source, part)
+                    os.replace(part, target)
+                finally:
+                    part.unlink(missing_ok=True)  # left behind only if something failed
+        except Exception as e:  # unreadable picture, or a folder we cannot write to
+            return "Could not add the map: {}".format(e)
+        return self.select_map(target.name)
+
+    def remove_map(self, key):
+        """Delete an added map and go back to the colour one. Returns an error message or None."""
+        if not self.is_added_map(key):
+            return "The built-in maps cannot be removed."
+        error = self.select_map("colour")
+        if error:
+            return error
+        try:
+            (self.maps_dir / key).unlink(missing_ok=True)  # may be deleted by hand
+        except OSError as e:
+            return "Could not remove the map: {}".format(e)
+        return None
 
     # ── Public API ──
 

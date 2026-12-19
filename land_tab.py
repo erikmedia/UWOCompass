@@ -5,14 +5,16 @@ from urllib.parse import quote
 
 from PySide6.QtCore import Qt, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QPixmap
-from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QLabel, QLineEdit, QPushButton, QSplitter,
-                               QVBoxLayout, QWidget)
+from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton,
+                               QScrollArea, QVBoxLayout, QWidget)
 
 from aides_tab import make_table
 from build_land import LISTS
 
 WIKI = "https://unchartedwaters.fandom.com/wiki/"
 IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
+
+from flow import FlowLayout, Splitter
 
 
 HELP = """How to use Landing Points
@@ -91,12 +93,12 @@ class LandTab(QWidget):
             layout.addWidget(message)
             return
 
-        bar = QHBoxLayout()
+        bar = FlowLayout()
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search name, item, enemy, landmark")
         self.search.setAccessibleName("Search landing points")
         self.search.textChanged.connect(self.apply_filters)
-        bar.addWidget(self.search, 1)
+        bar.addWidget(self.search)
         self.region = QComboBox()
         self.region.setAccessibleName("Region")
         self.region.addItem("All regions", None)
@@ -115,14 +117,23 @@ class LandTab(QWidget):
         side = QWidget()
         column = QVBoxLayout(side)
         column.setContentsMargins(0, 0, 0, 0)
+        info = QWidget()  # scrolls, so a short window is not forced taller
+        text = QVBoxLayout(info)
+        text.setContentsMargins(0, 0, 0, 0)
         self.picture = MapPicture()
-        column.addWidget(self.picture, 3)
+        text.addWidget(self.picture, 3)
         self.detail = QLabel()
         self.detail.setTextFormat(Qt.PlainText)  # wiki text is never rendered as HTML
         self.detail.setWordWrap(True)
         self.detail.setAlignment(Qt.AlignTop)
         self.detail.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        column.addWidget(self.detail, 2)
+        text.addWidget(self.detail, 2)
+        scroll = QScrollArea()
+        scroll.setAccessibleName("Landing point details")
+        scroll.setFrameShape(QFrame.NoFrame)
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(info)
+        column.addWidget(scroll, 1)
         buttons = QHBoxLayout()
         self.pin_button = QPushButton("Show on map")
         self.pin_button.clicked.connect(self.pin)
@@ -135,7 +146,7 @@ class LandTab(QWidget):
         credit = QLabel("Text: Uncharted Waters Wiki (Fandom), CC-BY-SA")
         column.addWidget(credit)
 
-        splitter = QSplitter()
+        splitter = Splitter()
         splitter.addWidget(self.table)
         splitter.addWidget(side)
         splitter.setSizes([600, 450])

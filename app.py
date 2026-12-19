@@ -1,17 +1,17 @@
 """UWOCompass: live map, quest browser, landing points and aide list."""
 import sys
 
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
-from PySide6.QtWidgets import QApplication, QLabel, QMainWindow, QTabWidget
+from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget
 
 from aides_tab import AidesTab
 from land_tab import LandTab
 from map_tab import MapTab
 from paths import APP_DIR, find, restore_library_path
 from quest_tab import QuestTab
+from settings_tab import SettingsTab
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 REPO = "erikmedia/UWOCompass"
 
 
@@ -36,11 +36,7 @@ class MainWindow(QMainWindow):
         land.pinRequested.connect(self.show_pin)
         self.quests.routeRequested.connect(self.show_route)
         self.map.landRequested.connect(lambda name: (self.tabs.setCurrentWidget(land), land.select_point(name)))
-        about = QLabel('UWOCompass {0} · <a href="https://github.com/{1}">github.com/{1}</a>'.format(VERSION, REPO))
-        about.setOpenExternalLinks(True)
-        about.setTextInteractionFlags(Qt.TextBrowserInteraction)  # reachable by keyboard too
-        about.setContentsMargins(0, 0, 8, 0)
-        self.tabs.setCornerWidget(about)
+        self.tabs.addTab(SettingsTab(self.map, VERSION, REPO), "Settings")
         self.setCentralWidget(self.tabs)
         self.resize(1100, 700)
 

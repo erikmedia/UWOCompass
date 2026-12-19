@@ -7,9 +7,10 @@ from PySide6.QtCore import QAbstractListModel, QModelIndex, Qt, QTimer, Signal
 from PySide6.QtGui import QFont, QKeySequence, QShortcut
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QLabel, QLineEdit, QListView,
                                QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton,
-                               QScrollArea, QSplitter, QVBoxLayout, QWidget, QStackedWidget)
+                               QScrollArea, QVBoxLayout, QWidget, QStackedWidget)
 
 import questdb
+from flow import Splitter
 import route
 
 
@@ -165,7 +166,7 @@ class QuestTab(QWidget):
         self.detail.setWidgetResizable(True)
         self.detail.setWidget(detail)
 
-        splitter = QSplitter()
+        splitter = Splitter()
         splitter.addWidget(left)
         self.help_label = QLabel(HELP)
         self.help_label.setWordWrap(True)
