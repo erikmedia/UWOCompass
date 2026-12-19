@@ -17,6 +17,7 @@ dist/
 
 # PyInstaller
 *.spec
+!build.spec
 
 # Logs
 *.log
@@ -37,3 +38,11 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
+# local data and env
+data/*
+!data/land.json
+UWOCompass.state
+quests_done.json*
+aide_tiers.json*
+debug/
+production_plan.md

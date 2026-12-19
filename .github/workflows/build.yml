@@ -1,0 +1,53 @@
+name: build
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y desktop-file-utils libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libfontconfig1 libdbus-1-3
+      - run: pip install -r requirements.txt pyinstaller==6.22.3
+      - run: python -m unittest discover tests
+      - if: runner.os == 'Linux'
+        run: |
+          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          echo "APPIMAGETOOL=$PWD/appimagetool" >> "$GITHUB_ENV"
+          echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
+      - run: python build.py
+      - if: runner.os == 'Linux'
+        name: No packed Qt library may be missing another
+        run: |
+          cd dist/UWOCompass/_internal
+          find . -name '*.so*' -exec env LD_LIBRARY_PATH="$PWD/PySide6/Qt/lib:$PWD" ldd {} + > "$RUNNER_TEMP/ldd.txt" || true
+          if grep 'libQt6.*not found' "$RUNNER_TEMP/ldd.txt"; then exit 1; fi
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        timeout-minutes: 3  # a crash in a --windowed exe opens an error dialog and waits forever
+        run: |
+          $p = Start-Process dist/UWOCompass.exe -ArgumentList '--selftest' -Wait -PassThru
+          exit $p.ExitCode
+      - if: runner.os == 'Linux'
+        run: ./dist/UWOCompass-x86_64.AppImage --selftest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UWOCompass-${{ runner.os }}
+          path: |
+            dist/UWOCompass.exe
+            dist/UWOCompass-x86_64.AppImage
+            LICENSE

@@ -1,17 +1,83 @@
-# UWONavi
-A re-creation of the beloved GVONavi app, for use with Uncharted Waters Online.
+# UWOCompass
+A Windows and Linux companion app for Uncharted Waters Online, with four tabs: the live **Map**, a **Quests** browser, **Landing Points** and an **Aides** list.
 
-This app uses the "Survey" skill's coordinates to map and track position on a 4096x2048 map. The target map can be changed in the config file (UWONavi.ini).
+## Download
 
-Config File attributes and defaults are explained in the file.
+Get the latest version from [Releases](https://github.com/erikmedia/UWOCompass/releases/latest).
 
-Be sure to set the ResolutionX/Y to your game's resolution, which is configured in UWO's Launcher Settings.
+- **Windows:** run `UWOCompass.exe`. It is not code-signed, so Windows may warn you: choose "More info", then "Run anyway".
+- **Linux:** `chmod +x UWOCompass-x86_64.AppImage`, then run it. See the Linux notes under Running. The Linux build passes its automated checks but has not been tried on a real Linux desktop.
 
-When the app is first launched, you will pick which UWO instance it will pay attention to (and you can reset this by pressing 'l'). This means you don't have to run Survey on your active character.
+Put the app in a folder of its own: it saves its settings next to itself.
 
-IMPORTANT: For now, windows scaling must be 100%. You can try with more or less, but I can't promise the OCR will be able to read the game coordinates.
+Landing points are included. Quest and aide lists are **not** included, so those two tabs stay empty until you add data. You build it from the source (see Running), then copy `quests.db` or `aides.json` into a `data` folder next to the downloaded app.
 
-Default Hotkeys:
+The map builds on UWONavi by Lokkedian, a re-creation of GVONavi. The digit reading and map math are ported from their code, and the map and digit images are theirs.
+
+The map uses the "Survey" skill's coordinates to track your position on a 4096x2048 map. The target map can be changed in the config file, [UWOCompass.ini](UWOCompass.ini), which explains its attributes and defaults. With a downloaded app, put your edited copy next to it.
+
+The app locks onto the game window when it starts; if more than one is open, you pick which UWO instance it will pay attention to (and you can reset this by pressing 'l'). This means you don't have to run Survey on your active character.
+
+IMPORTANT: For now, display scaling must be 100%. You can try with more or less, but I can't promise the OCR will be able to read the game coordinates.
+
+The yellow line is the direction of travel. The dashed pink pointer is where your game camera faces, read from the compass at the bottom right; it needs the compass visible.
+
+Quest routes: pick a quest and press "Follow route on map" (or double-click a step). Back and Next on the Map tab move the pin from stop to stop. Places are read from the quest notes, so check the step text.
+
+Aides: click a column header to sort; "Show ... on map" appears when the list names the hiring city.
+
+The bottom bar shows speed (map units per second) and distance sailed since the app opened, with a Reset button.
+
+The bottom bar's "Dark map" / "Colour map" button switches between the two world maps and remembers your choice.
+
+Aides search: separate several skills with `;` to find aides that have all of them.
+
+Aides: change any tier from its dropdown; your choices are saved in `aide_tiers.json` next to the app. "Reset tiers" restores the list's own.
+
+"Clear pin" at the top right of the map removes a "Show on map" marker.
+
+Default Hotkeys (Map tab):
 r = Re-centre View
 c = Clear Track History
 l = Lock to new game instance
+
+## Running
+
+Needs Python 3.9 or newer.
+
+Windows:
+
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -r requirements.txt
+
+Linux:
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Linux also needs `xdotool` and an X11 session, or XWayland with the game running under it (e.g. `sudo apt install xdotool`). If Qt says it cannot load the "xcb" platform plugin, install `libxcb-cursor0`. Under Wayland the screen grab can come back black; an X11 (Xorg) session is the safe choice. The coordinate strip must not be covered by another window.
+
+Quest data (not included; names stay in Japanese without your own `data/translations.json`): download `quests.csv` and `towns.csv` from gvdb.mydns.jp (login required), put them in `data/raw/` (`discovery_items.csv` is optional), then build the database:
+
+    python build_db.py
+
+Aide list (not included): put your own `aides.xlsx` in `data/raw/` (the sheet layout it must follow is in `build_aides.py`), then run `python build_aides.py`.
+
+Landing points are included in `data/land.json`. To rebuild them, put the wiki region tables in `data/raw/land_tables.json`, then run `python build_land.py`. Text is from the [Uncharted Waters Wiki](https://unchartedwaters.fandom.com/wiki/Land_Areas), CC-BY-SA. To see a point's map, save the picture from its wiki page into `data/land_maps/`, named after the page (for example `British Isles South Coast.png`).
+
+Start the app:
+
+    python app.py
+
+Done ticks are saved to `quests_done.json`, window size and position to `UWOCompass.state`.
+
+Run the tests with `python -m unittest discover tests`.
+
+## Credits
+
+- UWONavi by Lokkedian (https://github.com/Lokkedian/UWONavi), GPL-3.0. UWOCompass is a modified version of it (changed in 2026) and is GPL-3.0 too; see LICENSE.
+- Quest and town data from gvdb.mydns.jp. The data is not included in this repository.
+- Landing point text in `data/land.json` from the [Uncharted Waters Wiki](https://unchartedwaters.fandom.com/wiki/Land_Areas), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), reformatted into JSON; that file stays under the same licence.
+- Uncharted Waters Online belongs to its owners; this is an unofficial fan tool.

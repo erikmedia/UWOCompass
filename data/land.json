@@ -1,0 +1,5138 @@
+[
+ {
+  "region": "Northern Europe",
+  "area": "Southern British Isles",
+  "name": "South Britain Landing",
+  "page": "British Isles South Coast",
+  "reach": "16208,2483",
+  "at": [
+   16208,
+   2483
+  ],
+  "landmarks": [
+   "Lone Cedar 3",
+   "Ruins",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Logs",
+   "Rocks",
+   "Black Ore R2",
+   "Rosemary R3"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Rocks",
+   "Crickets R4"
+  ],
+  "search": [
+   "Matchlock rifle",
+   "Monocle"
+  ],
+  "enemies": [
+   "Fallen Adventurers Lv1",
+   "Fallen Mercenaries Lv2",
+   "England Bandits Lv2",
+   "Fallen Military Man Lv3",
+   "Ireland Bandits Lv4"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Southern British Isles",
+  "name": "Salisbury Plains",
+  "page": "Salisbury Plains",
+  "reach": "British Isles South Coast / Investigation of Stonehenge",
+  "at": null,
+  "landmarks": [
+   "Table boulder 3",
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Stone",
+   "Saltpetre R8"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks"
+  ],
+  "search": [
+   "Common Grass",
+   "Dull longsword",
+   "Rusted estoc"
+  ],
+  "enemies": [
+   "Conrad's Underlings Lv5",
+   "Conrad Lv10"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Southern British Isles",
+  "name": "South Calais",
+  "page": "South Calais",
+  "reach": "Calais Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Cross Grave",
+   "Large Tree 2",
+   "Ruins"
+  ],
+  "collection": [
+   "Logs",
+   "Vegetable Oil",
+   "Common Grass",
+   "Rosehip R4",
+   "Bergamot R4"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Eggs",
+   "Common Grass",
+   "Berries",
+   "Horses R7"
+  ],
+  "search": [
+   "Dull longsword"
+  ],
+  "enemies": [
+   "Fallen Military Man Lv3",
+   "Bandit Lv4",
+   "Thief Lv5",
+   "Grave Rustler Lv6"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Southern British Isles",
+  "name": "North-West France Landing",
+  "page": "France Northwest Coast",
+  "reach": "16170,2628",
+  "at": [
+   16170,
+   2628
+  ],
+  "landmarks": [
+   "Large trees 2",
+   "Giant Dead Tree",
+   "Flower-Red"
+  ],
+  "collection": [
+   "Common Grass",
+   "Red Flowers",
+   "Rocks",
+   "Walnuts R4",
+   "Stone R5",
+   "Cinnabar R6"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Eggs",
+   "Berries",
+   "Horses R7",
+   "Wheat R8"
+  ],
+  "search": [
+   "Dull longsword",
+   "Rusted estoc"
+  ],
+  "enemies": [
+   "Robber Lv2",
+   "Fallen Military Man Lv3",
+   "Bandit Lv4",
+   "Thief Lv5"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "North Sea",
+  "name": "East Britain Landing",
+  "page": "British Isles East Coast",
+  "reach": "16242,2214",
+  "at": [
+   16242,
+   2214
+  ],
+  "landmarks": [
+   "Cross Grave 2",
+   "Pointed Boulder",
+   "Mammal Bones"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "ElderR3",
+   "AniseedR3",
+   "(coriander?) Lemon BalmR3"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Rye R6"
+  ],
+  "search": [],
+  "enemies": [
+   "Defeated Soldier Lv1",
+   "England Bandits Lv2",
+   "Highlander Lv5"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "North Sea",
+  "name": "North Britain Landing",
+  "page": "British Isles North",
+  "reach": "16084,2055",
+  "at": [
+   16084,
+   2055
+  ],
+  "landmarks": [
+   "Stacked Boulders 2",
+   "Flower - White",
+   "Ruins"
+  ],
+  "collection": [
+   "Logs",
+   "Vegetable Oil",
+   "Common Grass",
+   "Oregano R4",
+   "Senna R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Wild Oats R5"
+  ],
+  "search": [],
+  "enemies": [
+   "Defeated Soldier Lv1",
+   "England Bandits Lv2",
+   "Grampian Bandits Lv4",
+   "Highlander Lv5",
+   "Prairie Native Lv8"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "North Sea",
+  "name": "North Dublin",
+  "page": "North Dublin",
+  "reach": "Dublin Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Flower - White 3",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Vegetable Oil",
+   "Hemp",
+   "Black Ore R2",
+   "Red Ore R2"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Common Grass",
+   "Mice R6"
+  ],
+  "search": [
+   "Common Grass",
+   "Dull longsword",
+   "Vihuela"
+  ],
+  "enemies": [
+   "Robber Lv2",
+   "Fallen Military Man Lv3",
+   "Bandit Lv4",
+   "Ireland Bandits Lv4",
+   "North Brigade Lv5"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "North Sea",
+  "name": "Boyne Valley",
+  "page": "Boyne Valley",
+  "reach": "North Dublin / Large Tree / Ruins in Ireland",
+  "at": null,
+  "landmarks": [
+   "Pointed Boulder 3",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Rocks",
+   "Sand",
+   "Black Ore R2",
+   "Chamomile R4",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone R5"
+  ],
+  "search": [],
+  "enemies": [
+   "Carlos Gang Lv6",
+   "Carlos Lv10"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Norwegian Sea",
+  "name": "East Scandinavia Landing",
+  "page": "Scandinavia West Coast",
+  "reach": "380,1706",
+  "at": [
+   380,
+   1706
+  ],
+  "landmarks": [
+   "Lone Cedar 2",
+   "Pointed Boulder",
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Yellow Ore R2",
+   "Red Ore R2",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Rye R6"
+  ],
+  "search": [],
+  "enemies": [
+   "Norway Bandit Lv7",
+   "Viking Lv7",
+   "Plunderer Lv8",
+   "Grave Robber Lv9",
+   "Swedish Mercenary Lv10"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Jutland Sea",
+  "name": "North Oslo",
+  "page": "North Oslo",
+  "reach": "Oslo Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Flower - White 2",
+   "Large Boulder",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Flax R3"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Wild Oats R5"
+  ],
+  "search": [
+   "Breastplate",
+   "Rusted estoc",
+   "Riding boots",
+   "Guisarme",
+   "Fishing gear",
+   "Expert Fisherman's Gear",
+   "Norman Helmet"
+  ],
+  "enemies": [
+   "Fallen Mercenaries Lv2",
+   "Fallen Military Man Lv3",
+   "Thief Lv5",
+   "Bounty Lv5"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Jutland Sea",
+  "name": "Southeast Lubeck",
+  "page": "Southeast Lubeck",
+  "reach": "Lubeck Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Cross Grave 2",
+   "Flower - White",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Hemp",
+   "Red Ore R2",
+   "Black Ore R2",
+   "Lead Ore R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Barley R7"
+  ],
+  "search": [
+   "Rusted estoc",
+   "Monocle"
+  ],
+  "enemies": [
+   "Swiss Mercenaries Lv6",
+   "Grave Robbers Lv9",
+   "German Mercenaries Lv10"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Jutland Sea",
+  "name": "Baltic Sea South-West Landing",
+  "page": "Baltic Sea South-West Landing",
+  "reach": "746,2326",
+  "at": [
+   746,
+   2326
+  ],
+  "landmarks": [
+   "Diagonal Boulder 2",
+   "Flower - White",
+   "Ruins"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "White Flowers",
+   "Blue Ore R2"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Rye R6"
+  ],
+  "search": [
+   "Common Grass"
+  ],
+  "enemies": [
+   "Swiss Mercenaries Lv6",
+   "Grave Robbers Lv9",
+   "German Mercenaries Lv10"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Baltic Sea",
+  "name": "Baltic Sea South-East Landing",
+  "page": "Baltic Sea South-East",
+  "reach": "958,2234",
+  "at": [
+   958,
+   2234
+  ],
+  "landmarks": [
+   "Stacked Boulders 2",
+   "Table Boulder",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Common Grass",
+   "Fennel R3",
+   "Cinnabar R6"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks",
+   "Mushrooms"
+  ],
+  "search": [
+   "Dull longsword",
+   "Rusted estoc",
+   "Tunic",
+   "Snaplock rifle",
+   "Maple Violin",
+   "Iron-wire Hunting net",
+   "Traveller's notes",
+   "Surcoat"
+  ],
+  "enemies": [
+   "Baltic Thief Lv10",
+   "Vikings Lv11",
+   "Bounty Lv15"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Baltic Sea",
+  "name": "Baltic Sea North Landing",
+  "page": "Baltic North Sea",
+  "reach": "1034,1926",
+  "at": [
+   1034,
+   1926
+  ],
+  "landmarks": [
+   "Table Boulder 2",
+   "Diagonal Boulder",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Yellow Ore R2",
+   "Blue Ore R2",
+   "Flax R3",
+   "Wormwood R3"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Rye R6"
+  ],
+  "search": [],
+  "enemies": [
+   "Vikings Lv11",
+   "Vikings Lv15"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Baltic Sea",
+  "name": "Gulf of Bothnia West Shore Landing",
+  "page": "Gulf of Bothnia West Coast",
+  "reach": "854,1698",
+  "at": [
+   854,
+   1698
+  ],
+  "landmarks": [
+   "Stacked Boulders 2",
+   "Large Boulder",
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Rocks",
+   "Hemp",
+   "Yellow Ore R2"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Stone R5",
+   "Wild Oats R5"
+  ],
+  "search": [],
+  "enemies": [
+   "Bounty Lv15",
+   "Vikings Lv15"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Bay of Biscay",
+  "name": "South Nantes",
+  "page": "South Nantes",
+  "reach": "Nantes Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Stacked Boulders 3",
+   "Ruins",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Common Grass",
+   "Vegetable Oil",
+   "Hemp",
+   "Fennel R3"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Eggs",
+   "Common Grass",
+   "Berries",
+   "Horses R7"
+  ],
+  "search": [
+   "Rusted estoc"
+  ],
+  "enemies": [
+   "Mercenaries collapse Lv2",
+   "Department Lv2 Thief",
+   "Fallen Military Man Lv3",
+   "Pyrenee Bandits Lv4",
+   "Navar Thieves Lv6"
+  ]
+ },
+ {
+  "region": "Northern Europe",
+  "area": "Bay of Biscay",
+  "name": "Karnak",
+  "page": "Karnak",
+  "reach": "South Nantes / Lone Cedar / Line of Giant Stones",
+  "at": null,
+  "landmarks": [
+   "Giant Dead Tree 3",
+   "Flowers - White"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "White Flowers",
+   "Fennel R3",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Rocks",
+   "Common Grass"
+  ],
+  "search": [],
+  "enemies": [
+   "Fox Gang Lv10",
+   "Fox Lv17"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Bay of Biscay",
+  "name": "Bay of Biscay South Shore Landing",
+  "page": "Bay of Biscay South Coast",
+  "reach": "15950,2938",
+  "at": [
+   15950,
+   2938
+  ],
+  "landmarks": [
+   "Pointed Boulder 2",
+   "Giant Dead Tree",
+   "Lone Cedar"
+  ],
+  "collection": [
+   "Rocks",
+   "Common Grass",
+   "Red Flowers",
+   "Lilac R5"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Eggs",
+   "Berries",
+   "Stone",
+   "Rye"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks",
+   "Rusted estoc",
+   "Iron-wire Hunting net",
+   "Fishing gear"
+  ],
+  "enemies": [
+   "Bandits Lv4",
+   "Pyrenee Bandits Lv4",
+   "Iberia Bandits Lv4",
+   "Navar Thieves Lv6"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Lisbon, Open sea",
+  "name": "West Morocco Landing",
+  "page": "Morocco West Coast",
+  "reach": "15806,3442",
+  "at": [
+   15806,
+   3442
+  ],
+  "landmarks": [
+   "Pointed Boulder 2",
+   "Large Boulder",
+   "Ruins"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Sesame Seeds R3",
+   "Pomegranate R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks",
+   "Logs",
+   "Mushrooms",
+   "Berries",
+   "Ants R4",
+   "Barley R7",
+   "Upland Rice R9"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks",
+   "Rusty short sword"
+  ],
+  "enemies": [
+   "Defeated Soldier Lv1 (bow)",
+   "Fallen Adventurer Lv1 (sword)",
+   "Fallen Mercenaries Lv2 (sword)",
+   "Robber Lv2 (throw)",
+   "Bounty Lv5 (sword)"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Canary, Open Sea",
+  "name": "North-West Africa Landing",
+  "page": "South of Casablanca",
+  "reach": "15686,3614",
+  "at": [
+   15686,
+   3614
+  ],
+  "landmarks": [
+   "Large Boulder 2",
+   "Upturned Boulder",
+   "Stacked Boulders"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Hemp"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks",
+   "Rusty short sword",
+   "Statue of a tiger"
+  ],
+  "enemies": [
+   "Bounty Lv5",
+   "Thief Lv5",
+   "Morocco Bandit Lv7",
+   "Plunderer Lv8"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Straits of Gibraltar",
+  "name": "Africa North Coast",
+  "page": "Africa North Coast",
+  "reach": "16098,3394",
+  "at": [
+   16098,
+   3394
+  ],
+  "landmarks": [
+   "Stacked Boulders 2",
+   "Large Boulder",
+   "Oasis"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Sand",
+   "Vegetable Oil",
+   "Jute R3",
+   "Hazelnuts R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Sand",
+   "Eggs",
+   "Venison R2"
+  ],
+  "search": [
+   "Common Grass",
+   "Sand",
+   "Rusty short sword"
+  ],
+  "enemies": [
+   "Robber Lv2",
+   "Fallen Mercenaries Lv2",
+   "Moore volunteer Soldiers Lv3",
+   "}Algiers Thieves Lv5"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Ligurian Sea",
+  "name": "Northwest Genoa",
+  "page": "Northwest Genoa",
+  "reach": "Genoa Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Ruins 2",
+   "Giant Dead Tree",
+   "Flower - White"
+  ],
+  "collection": [
+   "Common Grass",
+   "White Flowers",
+   "Parsley R2",
+   "Dill R3",
+   "Basil R3"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Eggs",
+   "Earthworms R6",
+   "Wheat R8"
+  ],
+  "search": [],
+  "enemies": [
+   "Apennine Bandits Lv3",
+   "Marseille Bandits Lv3",
+   "Rossi Gang Lv6",
+   "Bankrupt Noble Lv8",
+   "Grave Robber Lv9"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Tyrrhenian Sea",
+  "name": "West Tunis",
+  "page": "West Tunis",
+  "reach": "Tunis Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Table Boulder 3",
+   "Ruins",
+   "Mammal Bones"
+  ],
+  "collection": [
+   "Sand",
+   "Logs",
+   "Vegetable Oil",
+   "Almonds R3",
+   "Red Ore R2",
+   "Iron Ore R5",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Eggs"
+  ],
+  "search": [],
+  "enemies": [
+   "Ojack Soldiers Lv4",
+   "Tunis Bandits Lv4",
+   "Tunis Thieves Lv4",
+   "Old Hafus Soldiers Lv5"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Tyrrhenian Sea",
+  "name": "Byrsa Hill",
+  "page": "Byrsa Hill",
+  "reach": "West Tunis / Mammal Bones / Ravages of the Punic Wars",
+  "at": null,
+  "landmarks": [
+   "Giant Dead Tree 3",
+   "Large Tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Vegetable Oil",
+   "Iron Ore R5",
+   "Stone R5",
+   "Myrrh R5"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks"
+  ],
+  "search": [],
+  "enemies": [
+   "Charhene Gang Lv13",
+   "Cherhene Lv18"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Tyrrhenian Sea",
+  "name": "East Tripoli",
+  "page": "East Tripoli",
+  "reach": "Tripoli Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Diagonal Boulder 3",
+   "Table Boulder",
+   "Human Bones"
+  ],
+  "collection": [
+   "Sand",
+   "Yellow Ore R2",
+   "Cotton R3",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Sand",
+   "Berries",
+   "Turnips",
+   "Broad Beans R2",
+   "Wild Oats R5",
+   "Barley R7"
+  ],
+  "search": [],
+  "enemies": [
+   "Ojack Soldiers Lv4",
+   "Tunis Thieves Lv4",
+   "Old Hafus soldiers Lv5"
+  ]
+ },
+ {
+  "region": "Western Europe",
+  "area": "Tyrrhenian Sea",
+  "name": "Leptis",
+  "page": "Leptis",
+  "reach": "East Tripoli / Human Bones / Ruins of an Ancient Roman city",
+  "at": null,
+  "landmarks": [
+   "Large Boulder 3",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Sand",
+   "Vegetable Oil",
+   "Stone R5",
+   "Cotton R3",
+   "Myrrh R5"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks",
+   "Sand"
+  ],
+  "search": [],
+  "enemies": [
+   "Reptilia Group Lv11",
+   "Basileos Lv14"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Ionian Sea",
+  "name": "Naples Outskirts",
+  "page": "Naples Outskirts",
+  "reach": "Naples Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Red Flower 3",
+   "White Flower",
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Red Flowers",
+   "Vegetable Oil",
+   "Mint R2",
+   "Oregano R4",
+   "Hazelnuts R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Eggs",
+   "Lumber",
+   "Crickets R4"
+  ],
+  "search": [
+   "Dukk Long Sword",
+   "Rusty estoc",
+   "Rusty short sword"
+  ],
+  "enemies": [
+   "Naples Soldiers Lv2",
+   "Bandits Lv4",
+   "Naples Bandits Lv4",
+   "Bandit Lv5",
+   "Bounty Lv5",
+   "Rossi Gang Lv6"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Ionian Sea",
+  "name": "Campagna",
+  "page": "Campagna",
+  "reach": "Naples Outskirts / Giant Dead Tree / Buried ruins of Rome",
+  "at": null,
+  "landmarks": [
+   "Giant Dead Tree 3",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Vegetable Oil",
+   "Honey",
+   "Beehives",
+   "Rocks",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks",
+   "Shipwright's hammer",
+   "God of the Seas",
+   "Dull longsword",
+   "Telescope",
+   "Fishing gear",
+   "Baselard",
+   "Rusty short sword"
+  ],
+  "enemies": [
+   "Rossi Gang Lv6",
+   "Roche Lv12"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Ionian Sea",
+  "name": "Africa North Coast South Mediterranean Sea",
+  "page": "Just Southwest of Benghazi",
+  "reach": "890,3526",
+  "at": [
+   890,
+   3526
+  ],
+  "landmarks": [
+   "Table Rock 2",
+   "Oiwa mammalian bone"
+  ],
+  "collection": [
+   "Mandrake R6",
+   "Vegetable Oil",
+   "Sand",
+   "Common Grass"
+  ],
+  "procurement": [
+   "Sand",
+   "Cub",
+   "Eggs",
+   "Common Grass",
+   "Broad Beans",
+   "Turnips"
+  ],
+  "search": [
+   "Sand",
+   "Common Grass",
+   "Dull scimitar",
+   "Quadrant",
+   "Simple telescope",
+   "Bamboo Broom",
+   "Dull cutlass",
+   "Adventurer's notes",
+   "Wood spear",
+   "Iron wire hunting net",
+   "Buccaneer waistcoat"
+  ],
+  "enemies": [
+   "Old Nasul Soldiers Lv6",
+   "Syrian Bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "North Egypt Landing",
+  "page": "West Alexandria",
+  "reach": "1118,3522",
+  "at": [
+   1118,
+   3522
+  ],
+  "landmarks": [
+   "Oasis 2",
+   "Human Bones",
+   "Ruins"
+  ],
+  "collection": [
+   "Sand",
+   "Ginger R3",
+   "Stone R5",
+   "Saltpetre"
+  ],
+  "procurement": [
+   "Barley",
+   "Broad Beans",
+   "Turnips",
+   "Eggs",
+   "Sand"
+  ],
+  "search": [
+   "The Staff of Ibis",
+   "cutlass blade",
+   "spill sand",
+   "memoir of an adventurer",
+   "Ishtar's necklace"
+  ],
+  "enemies": [
+   "Bedouin Lv9",
+   "Ottoman Thief Lv10",
+   "Mamluk Soldiers Lv11",
+   "Bedouin Lv12"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Cairo Far Bank Landing",
+  "page": "Cairo Opposite Shore",
+  "reach": "1374,3602",
+  "at": [
+   1374,
+   3602
+  ],
+  "landmarks": [
+   "Oiwa 3",
+   "Oasis Large Boulder slant"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "Hemp",
+   "Stone R5",
+   "flower Nightshade Asbestos"
+  ],
+  "procurement": [
+   "Sand",
+   "Red Beans"
+  ],
+  "search": [
+   "Dull cutlass"
+  ],
+  "enemies": [
+   "Bedouin Lv9",
+   "Mamluk Soldier Lv11"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Giza",
+  "page": "Giza",
+  "reach": "Cairo Far Bank Landing / Diagonal Boulder / Investigation of the Pyramids of Giza",
+  "at": null,
+  "landmarks": [
+   "Oasis",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Rocks",
+   "Gold Dust",
+   "Stone R5",
+   "Cotton"
+  ],
+  "procurement": [
+   "Sandstone"
+  ],
+  "search": [],
+  "enemies": [
+   "Reptilia Group Lv11",
+   "Ramia Lv23"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Southeast Cairo",
+  "page": "Southeast Cairo",
+  "reach": "Cairo Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Upturned Boulder",
+   "Large Boulder",
+   "Pointed Boulder",
+   "Human Bones"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "Hemp",
+   "Stone R5",
+   "Yellow Ore R2",
+   "Cotton R3"
+  ],
+  "procurement": [
+   "Sand",
+   "Red Beans"
+  ],
+  "search": [
+   "Sand",
+   "Karabela R4",
+   "Arabian Shoes R4",
+   "Chador R4",
+   "Unconfirmed:"
+  ],
+  "enemies": [
+   "Conqueror Lv41",
+   "Marauder Lv46",
+   "Special Forces Lv55"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Central Nile Landing",
+  "page": "Central Nile",
+  "reach": "1514,3766",
+  "at": [
+   1514,
+   3766
+  ],
+  "landmarks": [
+   "table boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Black-mud",
+   "Logs",
+   "Rocks",
+   "Yellow Ore R2",
+   "Black Ore"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Water",
+   "Cub",
+   "Sandstone"
+  ],
+  "search": [],
+  "enemies": [
+   "Dinka bandits Lv9",
+   "Aswan brigade Lv10",
+   "Nuer Bandit Lv11",
+   "Aswan brigade Lv21"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Luxor region",
+  "page": "Luxor region",
+  "reach": "Central Nile Landing / Pointed Boulder / City living",
+  "at": null,
+  "landmarks": [
+   "Layered rock rock rock layers stacked rock peaked"
+  ],
+  "collection": [
+   "Sand",
+   "Black-mud",
+   "Remonoirukumin",
+   "Black Ore",
+   "Cinnabar",
+   "Stone"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Haidar gang Lv17",
+   "Haidar Lv24"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Upper Nile Landing",
+  "page": "Upper Nile",
+  "reach": "1402,3962",
+  "at": [
+   1402,
+   3962
+  ],
+  "landmarks": [],
+  "collection": [
+   "Sand",
+   "black wooden ore plant yellow mud ??"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "nut",
+   "Common Grass",
+   "Sand"
+  ],
+  "search": [],
+  "enemies": [
+   "Dinka Bandits Lv9",
+   "Bedouin Lv9",
+   "Nuer Bandit Lv11",
+   "Bedouin Lv12"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Aswan south",
+  "page": "Aswan south",
+  "reach": "Upper Nile Landing / Table Boulder / Temple of Ramses II",
+  "at": null,
+  "landmarks": [
+   "Ooiwa Ooiwa ?? rock layers"
+  ],
+  "collection": [
+   "Sand",
+   "Coriander",
+   "Marble",
+   "Stone",
+   "Silver",
+   "Gold Dust"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Dagiru gang Lv19",
+   "Lv25 Dagiru"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Southeast Jaffa",
+  "page": "Southeast Jaffa",
+  "reach": "Jaffa Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Oiwa 3",
+   "Mammalian bone"
+  ],
+  "collection": [
+   "Cedarwood",
+   "Hemp",
+   "Black-mud",
+   "stone"
+  ],
+  "procurement": [
+   "Red Beans",
+   "Turnips",
+   "Stone"
+  ],
+  "search": [
+   "Bishop Wand",
+   "cutlass blade",
+   "scimitar",
+   "Pairetsubesutomorionherumu",
+   "spill the spill edge of a rusty short sword stone (R8)"
+  ],
+  "enemies": [
+   "Rossi gang Lv6",
+   "Cyprus remnants soldiers Lv6",
+   "Cilicia bandits Lv7",
+   "Taurus bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "North Beirut",
+  "page": "North Beirut",
+  "reach": "Beirut Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Upturned Boulder x 3",
+   "Human Bones",
+   "Stacked Boulders"
+  ],
+  "collection": [
+   "Rocks",
+   "Red Ore R2",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Turnips R1",
+   "Rocks R1",
+   "Eggs R1",
+   "Barley R7",
+   "Broad Beans"
+  ],
+  "search": [
+   "Balm",
+   "Rocks R1",
+   "Rusted Short Sword R3",
+   "Unconfirmed: Arabian Shoes",
+   "Silver Pipe",
+   "Quadrant"
+  ],
+  "enemies": [
+   "Rossi gang Lv6",
+   "Cyprus remnants soldiers Lv6",
+   "Cilicia bandits Lv7",
+   "Taurus bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Byblos Outskirts",
+  "page": "Byblos Outskirts",
+  "reach": "North Beirut / Stacked Boulders / Fortress of Treasure",
+  "at": null,
+  "landmarks": [
+   "Stacked Boulders 3",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Rocks",
+   "Sand",
+   "Lead Ore R4"
+  ],
+  "procurement": [
+   "Sand",
+   "Rocks"
+  ],
+  "search": [
+   "Sand",
+   "Shipwright's Saw R7",
+   "Unconfirmed: Damascus Sword R15",
+   "Longsword the spill edge ?",
+   "Rusty Short Sword R3",
+   "Great statue"
+  ],
+  "enemies": [
+   "Guyce Gang Lv15",
+   "Guyce Garlib Lv20"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "West Famagusta",
+  "page": "West Famagusta",
+  "reach": "Famagusta Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Large Trees 3",
+   "Flower - Red",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Vegetable Oil",
+   "Laurel R2",
+   "Lead Ore R4"
+  ],
+  "procurement": [
+   "Common Grass R1",
+   "Berries R1",
+   "Mice R6",
+   "Wheat R8"
+  ],
+  "search": [
+   "Common Grass",
+   "Rusty Short Sword R3",
+   "Vihuela R3",
+   "Dull Long Sword R3"
+  ],
+  "enemies": [
+   "Rossy Gang Lv6",
+   "Cyprus Soldiers Lv6",
+   "Kiakia Bandits Lv7",
+   "Taurus Bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Paphos Outskirts",
+  "page": "Paphos Outskirts",
+  "reach": "West Famagusta / Pointed Boulder / Town dedicated to Goddess of Beauty",
+  "at": null,
+  "landmarks": [
+   "Large Trees 3",
+   "Ruins"
+  ],
+  "collection": [
+   "Common Grass",
+   "Stone",
+   "Remonoiruoreganororie"
+  ],
+  "procurement": [
+   "Rocks",
+   "Common Grass"
+  ],
+  "search": [],
+  "enemies": [
+   "Guyce Gang Lv15",
+   "Gurning Lv19"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "West Athens",
+  "page": "West Athens",
+  "reach": "(Athens, West) Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "3 Ruins",
+   "Large Tree"
+  ],
+  "collection": [
+   "Rocks",
+   "Sand",
+   "Logs",
+   "Autumn Crocus R4",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone",
+   "Wheat R8",
+   "Berries",
+   "Mushrooms Barley R7"
+  ],
+  "search": [],
+  "enemies": [
+   "Cretan Militia Lv6",
+   "Rhodes Militia Lv7",
+   "Ottoman Foot Soldier Lv8",
+   "Grisham Moons Lv11"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Olympia",
+  "page": "Olympia",
+  "reach": "West Athens / Lone Cedar / Festival for Zeus",
+  "at": null,
+  "landmarks": [
+   "Large Trees 3",
+   "Diagonal Boulder",
+   "west then north near columns"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Sand",
+   "Stone",
+   "Green Ore",
+   "Beehives"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone"
+  ],
+  "search": [
+   "ankhesenamen brooch (+1metal trading+1 jewellry-dress)",
+   "gold embroidered sandals 25/25",
+   "dull longsword",
+   "rusty short sword",
+   "Rusted Estoc"
+  ],
+  "enemies": [
+   "Heraclade Family Lv13",
+   "Heraclade Lv21"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Northwest Athens",
+  "page": "Northwest Athens",
+  "reach": "(Athens, Northwest) Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "3 Giant Dead Tree",
+   "Big tree"
+  ],
+  "collection": [
+   "Rocks R1",
+   "Common Grass R1",
+   "Vegetable Oil R1",
+   "Laurel R2",
+   "Coriander R4",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Common Grass R1",
+   "Eggs R1",
+   "Berries R1",
+   "Wild Rabbits R1",
+   "Mice R6",
+   "Wheat R8"
+  ],
+  "search": [
+   "Common Grass",
+   "Rusty short sword",
+   "Dowsing rod",
+   "Monocle"
+  ],
+  "enemies": [
+   "Bounty Lv5",
+   "Cretan Militia Lv6",
+   "Rhodes Militia Lv7",
+   "Ottoman Foot Soldier Lv8",
+   "Grisham Moons Lv11"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Phocis",
+  "page": "Phocis",
+  "reach": "Northwest Athens / Table Boulder / Canonical Myths",
+  "at": null,
+  "landmarks": [
+   "Giant Dead Tree 3",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Stone",
+   "Sand",
+   "Kyounin",
+   "White Flowers",
+   "Saltpetre"
+  ],
+  "procurement": [
+   "Rocks",
+   "Common Grass"
+  ],
+  "search": [
+   "Stone",
+   "decorative sandal",
+   "rusty grass Shotosodo Fri ??"
+  ],
+  "enemies": [
+   "Heranicoth Gang Lv14",
+   "Heranicolus Lv20"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "West Candia",
+  "page": "West Candia",
+  "reach": "Candia Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Pointed Boulder x 3",
+   "Cross Grave"
+  ],
+  "collection": [
+   "Common Grass R1",
+   "Logs R1",
+   "Red Flowers R1",
+   "Rocks",
+   "Coriander R4"
+  ],
+  "procurement": [
+   "Red Beans",
+   "Common Grass",
+   "Rocks",
+   "Berries"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks",
+   "Skilled fisherman fishing gear"
+  ],
+  "enemies": [
+   "Rossi Gang Lv6",
+   "Cyprus Soldiers Lv6",
+   "Kiakia Bandits Lv7",
+   "Taurus bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Mediterranean island of Crete",
+  "page": "Mediterranean island of Crete",
+  "reach": "West Candia / Large Boulder / The Legend of Rabyurintosu",
+  "at": null,
+  "landmarks": [
+   "Pixy rock giant deadwood 3"
+  ],
+  "collection": [
+   "Common Grass",
+   "Stone",
+   "Sand",
+   "Vegetable Oil",
+   "Blue Ore",
+   "Mandrake"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Sand",
+   "Stone"
+  ],
+  "search": [
+   "Sand",
+   "Common Grass",
+   "stone hammers Hunadaiku estoc of over the rust rusty short sword blade Longsword of stone spillage"
+  ],
+  "enemies": [
+   "Reputiria team Lv11",
+   "Gorgias Lv17"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "West Anatolia Landing",
+  "page": "Turkey West Coast",
+  "reach": "1202,3174",
+  "at": [
+   1202,
+   3174
+  ],
+  "landmarks": [
+   "The large white flowers Thurs 3 withered",
+   "Rock layers"
+  ],
+  "collection": [
+   "White flower",
+   "Stone",
+   "Safflower"
+  ],
+  "procurement": [
+   "Wheat R8",
+   "Red Beans",
+   "Onions",
+   "Olives",
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Ienicheri Lv17 (sword)"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Hisaruruku Hill",
+  "page": "Hisaruruku Hill",
+  "reach": "Turkey West coast / Troy",
+  "at": null,
+  "landmarks": [
+   "Three large trees upside down rock"
+  ],
+  "collection": [
+   "Stone",
+   "Sand",
+   "Rose",
+   "Saltpetre",
+   "Logs"
+  ],
+  "procurement": [
+   "Sand",
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Hahn Bull Crew Lv7",
+   "Hahn Bull Lv15"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Southwest Salonika",
+  "page": "Southwest Salonika",
+  "reach": "Salonika Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Lone Cedar 3",
+   "Huge dead tree"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Beehives",
+   "Vegetable Oil"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Barley",
+   "Eggs",
+   "Stone",
+   "fruit"
+  ],
+  "search": [],
+  "enemies": [
+   "Rossi Gang Lv6",
+   "Cyprus Soldiers Lv6",
+   "Kiakia Bandits Lv7",
+   "Taurus Bandits Lv8"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Eastern Mediterranean",
+  "name": "Macedonia",
+  "page": "Macedonia",
+  "reach": "Southwest Salonika / Upturned Boulder / Wildest dream",
+  "at": null,
+  "landmarks": [
+   "3 upside down rock boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Vegetable Oil",
+   "Honey",
+   "pearl",
+   "stone",
+   "parsley"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Reputiria team Lv11",
+   "Georgios Lv22"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Black Sea",
+  "name": "Black Sea North-West Shore Landing",
+  "page": "Black Sea Northwest Coast",
+  "reach": "1346,2858",
+  "at": [
+   1346,
+   2858
+  ],
+  "landmarks": [
+   "Large Boulder 2",
+   "Lone Cedar",
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Hemp",
+   "Stone"
+  ],
+  "procurement": [
+   "Red Beans",
+   "Wheat R8",
+   "Onions",
+   "Olives",
+   "Stone Upland Rice"
+  ],
+  "search": [
+   "The spill over of the Long Sword",
+   "Rusty Estoc",
+   "Rusty Short Sword",
+   "blade Iereku"
+  ],
+  "enemies": [
+   "Balkan Bandits Lv15",
+   "Ienicheri Lv17"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Black Sea",
+  "name": "North Anatolia Landing",
+  "page": "Turkey North Coast",
+  "reach": "1550,3030",
+  "at": [
+   1550,
+   3030
+  ],
+  "landmarks": [
+   "Upturned Boulder 2",
+   "Diagonal Boulder",
+   "Large Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Sand",
+   "Rocks",
+   "Stone"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Sand",
+   "Stone",
+   "Wheat R8",
+   "Mushrooms",
+   "Olives",
+   "Cub"
+  ],
+  "search": [],
+  "enemies": [
+   "Balkan Bandits Lv15",
+   "Ienicheri Lv17"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Black Sea",
+  "name": "Anatolia Plateau",
+  "page": "Anatolia Plateau",
+  "reach": "Turkey North Coast / Large Boulder / Religious city rocks",
+  "at": null,
+  "landmarks": [
+   "3 pixy rock boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Common Grass",
+   "stone beads",
+   "silver",
+   "narcissus"
+  ],
+  "procurement": [
+   "Stone",
+   "Sand Common Grass"
+  ],
+  "search": [
+   "Sand",
+   "grass",
+   "stone",
+   "rusty short sword",
+   "blade Rongusodorongusodo the spill"
+  ],
+  "enemies": [
+   "Assad gang Lv15",
+   "Assad Lv24"
+  ]
+ },
+ {
+  "region": "Eastern Europe",
+  "area": "Black Sea",
+  "name": "Black Sea East Shore Landing",
+  "page": "Black Sea East Coast",
+  "reach": "1889,3004",
+  "at": [
+   1889,
+   3004
+  ],
+  "landmarks": [
+   "Pointed Boulder 2",
+   "Large Boulder",
+   "Large Tree"
+  ],
+  "collection": [
+   "White peony flower",
+   "stone",
+   "Kyounin grass"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Wheat R8",
+   "Red Beans",
+   "Onions",
+   "Olives",
+   "Stone"
+  ],
+  "search": [
+   "Wire into the capture net fishing Longsword Blade Tabanagaruhijabu stone",
+   "spillage"
+  ],
+  "enemies": [
+   "Balkan Bandits Lv15",
+   "Ienicheri Lv17"
+  ]
+ },
+ {
+  "region": "West Africa",
+  "area": "Grain Coast, Open Sea",
+  "name": "West Africa Landing",
+  "page": "Africa West Coast",
+  "reach": "15622,4302",
+  "at": [
+   15622,
+   4302
+  ],
+  "landmarks": [
+   "Upturned Boulder 2",
+   "Large Boulder",
+   "Stacked Boulders"
+  ],
+  "collection": [
+   "Sand",
+   "Red Flowers",
+   "Coconuts R3",
+   "Coconut Fibers R3",
+   "Stone"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Sand",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Verde Thief Lv15",
+   "Songai Soldier Lv16"
+  ]
+ },
+ {
+  "region": "West Africa",
+  "area": "Gold Coast, Open Sea",
+  "name": "Central Atlantic Ocean West Africa Landing",
+  "page": "Atlantic Ocean Central West Coast",
+  "reach": "15990,4586",
+  "at": [
+   15990,
+   4586
+  ],
+  "landmarks": [
+   "Mammal Bones",
+   "Giant Dead Tree",
+   "Flower - Red"
+  ],
+  "collection": [
+   "Rocks",
+   "Geraniums"
+  ],
+  "procurement": [
+   "Rocks",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Theif Lv10",
+   "Venin Thief Lv12",
+   "Eueka Bandit Lv13"
+  ]
+ },
+ {
+  "region": "West Africa",
+  "area": "Gulf of Guinea",
+  "name": "Gulf of Guinea North Shore Landing",
+  "page": "Africa North Gulf of Guinea",
+  "reach": "374,4590",
+  "at": [
+   374,
+   4590
+  ],
+  "landmarks": [
+   "Human Bones 2",
+   "Flowers - White",
+   "Flowers - Red"
+  ],
+  "collection": [
+   "Rocks",
+   "Red Flowers",
+   "White Flowers",
+   "Yellow Ore",
+   "Coconut Fibers R3"
+  ],
+  "procurement": [
+   "Mushrooms",
+   "Rocks",
+   "Berries"
+  ],
+  "search": [
+   "Wood spear"
+  ],
+  "enemies": [
+   "Guinea Poacher Lv8",
+   "Theif Lv10",
+   "Venin Thief Lv12",
+   "Eueka Bandit Lv13"
+  ]
+ },
+ {
+  "region": "West Africa",
+  "area": "Gulf of Guinea",
+  "name": "North Luanda",
+  "page": "North Luanda",
+  "reach": "Luanda Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Human Bones 2",
+   "Pointed Boulder",
+   "Stacked Boulders"
+  ],
+  "collection": [
+   "Common Grass",
+   "Sand",
+   "Logs",
+   "Yellow Ore Coffee"
+  ],
+  "procurement": [
+   "Red Beans",
+   "Sand",
+   "Common Grass"
+  ],
+  "search": [
+   "Sand",
+   "Common Grass",
+   "Rusty Short Sword"
+  ],
+  "enemies": [
+   "Congo Thieves Lv6",
+   "Bakete Bandit Lv12",
+   "Ruba Bandit Lv13",
+   "Verde Thief Lv15",
+   "Songhai troops Lv16"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Namibia, Open Sea",
+  "name": "South-West Africa Landing",
+  "page": "Africa Southwest Coast",
+  "reach": "538,5334",
+  "at": [
+   538,
+   5334
+  ],
+  "landmarks": [
+   "Giant Dead Tree 2",
+   "Pointed Boulder",
+   "Human Bones"
+  ],
+  "collection": [
+   "Rocks",
+   "Sand",
+   "Vegetable Oil",
+   "White Ore R2",
+   "Rosehip R4",
+   "Cumin R5"
+  ],
+  "procurement": [
+   "Rocks",
+   "Mushrooms",
+   "Sand",
+   "Berries",
+   "Ants"
+  ],
+  "search": [
+   "Goat Skin Tambourine",
+   "Iron-wire Hunting net",
+   "Telescope",
+   "Zulu Warrior",
+   "Afro Wig",
+   "Dull cutlass"
+  ],
+  "enemies": [
+   "Thief Lv10",
+   "Namib Brigade Lv16",
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Cape of Good Hope, Open Sea",
+  "name": "South-South-West Africa Landing",
+  "page": "Africa Southwest Coast",
+  "reach": "730,5778",
+  "at": [
+   730,
+   5778
+  ],
+  "landmarks": [
+   "Large Cactus 2",
+   "Large Boulder",
+   "Human Cactus"
+  ],
+  "collection": [
+   "Sand",
+   "Common Grass",
+   "Lavender R6"
+  ],
+  "procurement": [
+   "Sand",
+   "Common Grass",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Thief Lv10",
+   "Agares Thief Lv15",
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Cape Agulhas, Open Sea",
+  "name": "South African Landing",
+  "page": "Africa South Coast",
+  "reach": "1254,6070",
+  "at": [
+   1254,
+   6070
+  ],
+  "landmarks": [
+   "Mammal Bones 2",
+   "Large Cactus",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "White Ore R2",
+   "Yellow Ore R2"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [
+   "Telescope",
+   "Dull cutlass",
+   "Tiger"
+  ],
+  "enemies": [
+   "Thief Lv10",
+   "Agares Thief Lv15",
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Cape Agulhas, Open Sea",
+  "name": "South-South-East Africa Landing",
+  "page": "Africa Southeast Coast",
+  "reach": "1506,5762",
+  "at": [
+   1506,
+   5762
+  ],
+  "landmarks": [
+   "Human Cactus 2",
+   "Large Cactus",
+   "Upturned Boulder"
+  ],
+  "collection": [
+   "Logs",
+   "Rocks",
+   "Yellow Ore R2",
+   "Stone R5"
+  ],
+  "procurement": [
+   "Rocks",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Thief Lv10",
+   "Agares Thief Lv15",
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Madagascar, Open Sea",
+  "name": "South-East Africa Landing",
+  "page": "South-East Africa Landing",
+  "reach": "1698,5426",
+  "at": [
+   1698,
+   5426
+  ],
+  "landmarks": [
+   "Stacked Boulder 2",
+   "Upturned Boulder",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "Fragrant Wood",
+   "Hemp",
+   "Green Ore R2"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "African Bandit Lv20",
+   "Mozambique Bandit Lv20",
+   "Zambezi Thief Lv21"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Madagascar, Open Sea",
+  "name": "Inland Zimbabwe Landing",
+  "page": "Landlocked Zimbabwe",
+  "reach": "South-East Africa Landing / Great Stone House",
+  "at": null,
+  "landmarks": [
+   "Rock rock peaked three diagonal"
+  ],
+  "collection": [
+   "Common Grass",
+   "Sand",
+   "Rocks",
+   "Orange Oil R5"
+  ],
+  "procurement": [
+   "Rocks",
+   "Sand",
+   "Common Grass"
+  ],
+  "search": [
+   "Dull scimitar",
+   "Dinka Ring",
+   "Dinka Bracelet",
+   "Maasai necklace"
+  ],
+  "enemies": [
+   "Ekuuemu gang Lv21",
+   "Ekuuemu Lv28"
+  ]
+ },
+ {
+  "region": "Southern Africa",
+  "area": "Madagascar, Open Sea",
+  "name": "West Madagascar Landing",
+  "page": "Madagascar West Coast",
+  "reach": "2018,5502",
+  "at": [
+   2018,
+   5502
+  ],
+  "landmarks": [
+   "Large Tree 2",
+   "Table Boulder",
+   "Mammal Bones"
+  ],
+  "collection": [
+   "Rocks",
+   "Vegetable Oil",
+   "Logs",
+   "Common Grass",
+   "Crystal R7"
+  ],
+  "procurement": [
+   "Rocks",
+   "Common Grass",
+   "Mushrooms"
+  ],
+  "search": [],
+  "enemies": [
+   "Madagascar Bandit Lv20",
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Zanzibar, Open Sea",
+  "name": "West Mombasa",
+  "page": "West Mombasa",
+  "reach": "Mombasa Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Mammal Bones 2",
+   "Large Tree",
+   "Flower - Red"
+  ],
+  "collection": [
+   "Rocks",
+   "Logs",
+   "Red Flowers",
+   "Red Ore R2",
+   "Blue Ore R2",
+   "Coconuts R3",
+   "Zinc Ore R4"
+  ],
+  "procurement": [
+   "Rocks",
+   "Red beans",
+   "Barley R7"
+  ],
+  "search": [],
+  "enemies": [
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Arabian Sea",
+  "name": "Indian Ocean East Africa Landing",
+  "page": "Indian Ocean East African Coast",
+  "reach": "2262,4458",
+  "at": [
+   2262,
+   4458
+  ],
+  "landmarks": [
+   "Giant Dead Tree 2",
+   "Large Tree",
+   "Flower - White"
+  ],
+  "collection": [
+   "Logs",
+   "Sand",
+   "Common Grass",
+   "Red Ore R2",
+   "Yellow Ore R2"
+  ],
+  "procurement": [
+   "Sand",
+   "Common Grass",
+   "Mushrooms",
+   "Barley R7"
+  ],
+  "search": [],
+  "enemies": [
+   "African Bandit Lv20"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Arabian Sea",
+  "name": "Arabian Sea North-West Shore Landing",
+  "page": "Arabian Sea Northwest Coast",
+  "reach": "2354,4177",
+  "at": [
+   2354,
+   4177
+  ],
+  "landmarks": [
+   "Upturned Boulder 2",
+   "Stacked Boulder",
+   "Large Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Logs",
+   "Yellow Ore R2",
+   "Ginger R3",
+   "Copper Ore R6",
+   "Silk Thread R9"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Barley R7"
+  ],
+  "search": [
+   "Shipwright's Hammer R7"
+  ],
+  "enemies": [
+   "Socotora Thief Lv11",
+   "Arabian Thief Lv15",
+   "Islamic Royal soldiers Lv17",
+   "Islamic Royal soldiers Lv25"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Red Sea",
+  "name": "Southwest Massawa",
+  "page": "Southwest Massawa",
+  "reach": "Massawa Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Large Boulder 3",
+   "Mammal Bones",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Rocks",
+   "Black-mud",
+   "Hemp",
+   "Coffee R4"
+  ],
+  "procurement": [
+   "Rocks",
+   "Eggs",
+   "Berries"
+  ],
+  "search": [
+   "Fan of ostrich feathers",
+   "Turban",
+   "Dull cutlass",
+   "Dull scimitar"
+  ],
+  "enemies": [
+   "Sinai Desert Brigade Lv12 (gun)",
+   "Aswan Brigade Lv21 (gun)"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Red Sea",
+  "name": "Northern Ethiopia",
+  "page": "Northern Ethiopia",
+  "reach": "Southwest Massawa / Pointed Boulder / Joan country PlayStation",
+  "at": null,
+  "landmarks": [
+   "Table rock 3 rock layers"
+  ],
+  "collection": [
+   "Shellfish purple sand stone rock grass Perushanberi vegetable oil"
+  ],
+  "procurement": [
+   "Stone sand grass"
+  ],
+  "search": [],
+  "enemies": [
+   "Ndenmo gang Lv15",
+   "Lv25 Ndenmo"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Red Sea",
+  "name": "Red Sea West Shore Landing",
+  "page": "Red Sea West Coast",
+  "reach": "1698,3978",
+  "at": [
+   1698,
+   3978
+  ],
+  "landmarks": [
+   "Table Rock 2",
+   "Pointed Boulder",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "Rocks",
+   "Green Ore R2",
+   "Coffee R4"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Rocks",
+   "Red beans",
+   "Wheat R8"
+  ],
+  "search": [],
+  "enemies": [
+   "African Bandit Lv20",
+   "Aswan Brigade Lv21"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Red Sea",
+  "name": "Red Sea East Shore Landing",
+  "page": "Red Sea East Coast",
+  "reach": "1882,4010",
+  "at": [
+   1882,
+   4010
+  ],
+  "landmarks": [
+   "Large Boulder 2",
+   "Upturned boulder",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Common Grass",
+   "Almonds R3",
+   "Tuberose R6",
+   "Frankincense R8"
+  ],
+  "procurement": [
+   "Sand",
+   "Common Grass",
+   "Red Beans",
+   "Barley R7"
+  ],
+  "search": [
+   "Sand",
+   "Common Grass"
+  ],
+  "enemies": [
+   "Arabian Thief Lv15 (sword)",
+   "Islamic Royal Soldiers Lv17 (sword)",
+   "Ottoman Marine Lv23 (sword)",
+   "Islamic Royal Soldiers Lv25 (sword)"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Red Sea",
+  "name": "Northwest Suez",
+  "page": "Northwest Suez",
+  "reach": "Suez Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Upturned Boulder",
+   "Stacked Boudler",
+   "Diagonal Boulder",
+   "Flowers - White"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "Hemp",
+   "Yellow Ore R2",
+   "Lemon Oil R4"
+  ],
+  "procurement": [
+   "Sand",
+   "Berries",
+   "Mushrooms"
+  ],
+  "search": [
+   "Agal",
+   "Karabela",
+   "Traveller's notes",
+   "Adventurer's notes",
+   "Taqiyah"
+  ],
+  "enemies": [
+   "Poacher Lv17 (sword)",
+   "Assassin Lv23 (gun)",
+   "Bounty Lv25 (club)"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Arabian Sea North-East Shore Landing",
+  "page": "Arabian Sea Northeast Coast",
+  "reach": "2832,3794",
+  "at": [
+   2832,
+   3794
+  ],
+  "landmarks": [
+   "Upturned Boudler 3",
+   "Oasis",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Logs",
+   "Black-mud R2",
+   "Red Ore R2",
+   "Coriander R4"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Turnips"
+  ],
+  "search": [],
+  "enemies": [
+   "Arabian Thief Lv15",
+   "Holmes Brigade Lv21",
+   "Zagros Bandit Lv23"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Sindh Local",
+  "page": "Sindh Local",
+  "reach": "Northeast coast of the Arabian Sea hinterland / Cities of ancient civilizations",
+  "at": null,
+  "landmarks": [
+   "Upside down rock rock slant 3"
+  ],
+  "collection": [
+   "Frankincense plant stone stone"
+  ],
+  "procurement": [
+   "Rock grass"
+  ],
+  "search": [],
+  "enemies": [
+   "Tirado gang Lv24",
+   "Tirado Lv46"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Persian Gulf North Shore Landing",
+  "page": "Persian Gulf North Coast",
+  "reach": "2396,3790",
+  "at": [
+   2396,
+   3790
+  ],
+  "landmarks": [
+   "Diagonal Boulder 3",
+   "Stacked Boulders",
+   "Human Bones"
+  ],
+  "collection": [
+   "Sand",
+   "Vegetable Oil",
+   "Logs",
+   "Black-mud R2",
+   "Green Ore R2",
+   "Iron Ore R5"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Turnips"
+  ],
+  "search": [],
+  "enemies": [
+   "Arab Lv15 Thief",
+   "Islamic Royal soldiers Lv17",
+   "Islamic Royal soldiers Lv25"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Kuhe Rafumato",
+  "page": "Kuhe Rafumato",
+  "reach": "Persian Gulf North Shore Landing / Human Bones / Great Palace of ancient Persia",
+  "at": null,
+  "landmarks": [
+   "Oasis rock layers 3"
+  ],
+  "collection": [
+   "Sand Stone Rose Rose Hippuperushanberi"
+  ],
+  "procurement": [
+   "Sand Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Fusamu gang Lv22",
+   "Lv31 Fusamu"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Northwest Basra",
+  "page": "Northwest Basra",
+  "reach": "Basra Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Table Boulder 3",
+   "Ruins",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Red Flowers",
+   "White Flowers",
+   "Black-mud",
+   "Tobacco R4",
+   "Pomegranate R4"
+  ],
+  "procurement": [
+   "Sand",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Arabian Thief Lv15",
+   "Holmes Brigade Lv21",
+   "Zagros Bandit Lv23"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Persian Gulf",
+  "name": "Ur district",
+  "page": "Ur district",
+  "reach": "Northwest Basra / Diagonal Boulder / City of ancient Mesopotamia",
+  "at": null,
+  "landmarks": [
+   "3 rock layers upside down rock"
+  ],
+  "collection": [
+   "The black sand",
+   "white clay mineral ore Blue Rock"
+  ],
+  "procurement": [
+   "Sandstone"
+  ],
+  "search": [],
+  "enemies": [
+   "Geiss gang Lv15",
+   "Geiss Gannamu Lv29"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "India, West Coast",
+  "name": "West India Landing",
+  "page": "West Indian Coast",
+  "reach": "3305,3977",
+  "at": [
+   3305,
+   3977
+  ],
+  "landmarks": [
+   "Stacked Boulders 2",
+   "Table Boulder",
+   "Diagonal Boulder"
+  ],
+  "collection": [
+   "Sand",
+   "Logs",
+   "Vegetable Oil",
+   "Coriander R4",
+   "Indian Madder R4",
+   "Peacock Feathers R5",
+   "Pepper?"
+  ],
+  "procurement": [
+   "Sand",
+   "Mushrooms",
+   "Turnips"
+  ],
+  "search": [],
+  "enemies": [
+   "Gahtz Bandit Lv25",
+   "Mughal Imperial Soldier Lv27"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "India, West Coast",
+  "name": "North Calicut",
+  "page": "North Calicut",
+  "reach": "Calicut Gatekeeper",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Common Grass",
+   "Vegetable Oil",
+   "Hemp",
+   "Fragrant Wood",
+   "Sandalwood R9",
+   "Silk Thread R9"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Eggs",
+   "Turnips"
+  ],
+  "search": [],
+  "enemies": [
+   "Gahtz Bandit Lv25",
+   "Mughal Imperial Soldier Lv27"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "India, South Coast",
+  "name": "East Ceylon",
+  "page": "East Ceylon",
+  "reach": "Ceylon Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Giant Dead Tree 2",
+   "Pointed Boulder",
+   "Flower - Red"
+  ],
+  "collection": [
+   "Common Grass",
+   "Logs",
+   "Green Ore R2",
+   "Blue Ore R2",
+   "Red Ore R2",
+   "White Ore R2",
+   "Yellow Ore R2"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Eggs",
+   "Turnips"
+  ],
+  "search": [
+   "Expert Fisherman's Gear",
+   "Adventurer's Notes"
+  ],
+  "enemies": [
+   "Ceylon Brigade Lv25"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Bay of Bengal",
+  "name": "South Pondicherry",
+  "page": "South Pondicherry",
+  "reach": "Pondicherry Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Flower - Red 3",
+   "Giant Dead Tree",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Common Grass",
+   "White Flowers",
+   "Red Flowers",
+   "Blue Ore R2",
+   "Red Ore R2",
+   "Silk Thread R9"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [],
+  "enemies": [
+   "Gahtz Bandit Lv25",
+   "Mughal Imperial Soldier Lv27"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Bay of Bengal",
+  "name": "Local Tanjauru",
+  "page": "Local Tanjauru",
+  "reach": "South Pondicherry / Pointed Boulder / Rareshi temple dedicated to Shiva",
+  "at": null,
+  "landmarks": [
+   "Table 3 rock boulder"
+  ],
+  "collection": [
+   "Red ore plant jasmine stone sapphire stone"
+  ],
+  "procurement": [
+   "Rock grass"
+  ],
+  "search": [],
+  "enemies": [
+   "Ranjito Gang Lv29",
+   "Ranjito Lv38"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Bay of Bengal",
+  "name": "Southwest Calcutta",
+  "page": "Southwest Calcutta",
+  "reach": "Calcutta Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Rock slant 3"
+  ],
+  "collection": [
+   "Common Grass",
+   "White Flowers",
+   "Yellow Ore R2",
+   "Cotton R3",
+   "Sesame Seeds R3",
+   "Pepper R4",
+   "Silk Thread R9"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Mushrooms",
+   "Berries"
+  ],
+  "search": [
+   "Common Grass",
+   "Rocks"
+  ],
+  "enemies": [
+   "Ganghes Poachers Lv25",
+   "Gahtz Bandit Lv25",
+   "Mughal Imperial Soldier Lv27"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Bay of Bengal",
+  "name": "Local Konarak",
+  "page": "Local Konarak",
+  "reach": "Southwest Calcutta / Worshipping the sun god temple",
+  "at": null,
+  "landmarks": [
+   "3 pointy rocks the bones of mammals"
+  ],
+  "collection": [
+   "Indian madder red blue stone rock mineral ore"
+  ],
+  "procurement": [
+   "Stone"
+  ],
+  "search": [],
+  "enemies": [
+   "Samir gang Lv32",
+   "Samir Lv41"
+  ]
+ },
+ {
+  "region": "East Africa / India",
+  "area": "Bay of Bengal",
+  "name": "Bay of Bengal North-East Shore Landing",
+  "page": "Bay of Bengal Northeast Coast",
+  "reach": "4234,3990",
+  "at": [
+   4234,
+   3990
+  ],
+  "landmarks": [],
+  "collection": [
+   "Rocks",
+   "Logs",
+   "Vegetable Oil",
+   "Blue Ore R2",
+   "Silk Thread R9"
+  ],
+  "procurement": [
+   "Rocks",
+   "Mushrooms",
+   "Turnips"
+  ],
+  "search": [
+   "Dull scimitar",
+   "Cutlass",
+   "Silver-plated armour",
+   "Fan of sandalwood"
+  ],
+  "enemies": [
+   "Gahtz Bandit Lv25",
+   "Mughal Imperial Soldier Lv27"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Off Antilles",
+  "name": "Santo Domingo West",
+  "page": "Santo Domingo West",
+  "reach": "Santo Domingo",
+  "at": null,
+  "landmarks": [
+   "Pointy red rock flower"
+  ],
+  "collection": [
+   "Common Grass",
+   "Cacao",
+   "Tobacco",
+   "Pineapples",
+   "Peanuts"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Crickets"
+  ],
+  "search": [
+   "Great warrio's spear",
+   "Caribbean dress",
+   "Dreadlocks",
+   "Sombrero",
+   "Feathered sombrero",
+   "Carib tribal clothes",
+   "Coral work",
+   "Caribbean hunter",
+   "Pirate shirt",
+   "Pirate coat"
+  ],
+  "enemies": [
+   "Baccania Lv10 (sword)",
+   "Tortuga Bandit Lv18 (sword)",
+   "Gonives thief Lv22 (sword)",
+   "Baccania Lv24 (bow)",
+   "Bounty Lv24 (sword)",
+   "Filibusche Lv26 (throw)",
+   "Baccania Lv28 (sword)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Western Caribbean",
+  "name": "East Havana",
+  "page": "East Havana",
+  "reach": "Havana Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "rock slant ?? Flowers"
+  ],
+  "collection": [
+   "Rocks",
+   "Common Grass",
+   "White Flower",
+   "Stone (R5)",
+   "Lilac (R5)",
+   "Fennel (R5)"
+  ],
+  "procurement": [
+   "Rocks",
+   "grass",
+   "Red flowers",
+   "White flowers",
+   "Fennel",
+   "Cacao",
+   "Coffee",
+   "Tobacco",
+   "Stone (r5)",
+   "Lilac (r5)"
+  ],
+  "search": [
+   "Rocks",
+   "Common Grass",
+   "coral work"
+  ],
+  "enemies": [
+   "Buccaneer Lv10 (sword)",
+   "Tortuga Bandit Lv18 (sword)",
+   "Mariel Thief Lv23 (throw)",
+   "Baccania Lv24 (bow)",
+   "Filibusche Lv26 (throw)",
+   "Buccaneer Lv28 (sword)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Western Caribbean",
+  "name": "Northwest Portobelo",
+  "page": "Northwest Portobelo",
+  "reach": "Portobelo Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Huge red rocks stacked dry wood table ??"
+  ],
+  "collection": [
+   "Grass",
+   "stone",
+   "bark black mud leaves a huge red flower vegetable oil giant sand rock"
+  ],
+  "procurement": [
+   "Grass",
+   "stone",
+   "sand",
+   "strange fruit nuts Koorogijagaimotoumorokoshi",
+   "Potatoes",
+   "Corn Crickets Exotic Fruit Berries"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace rusty cutlass Shotosodo spill the spill edge of the grass blade longsword",
+   "Great Warrior's Spear",
+   "Dull cutlass",
+   "Common Grass",
+   "Rusty short sword",
+   "Hunter's spear"
+  ],
+  "enemies": [
+   "Lv40 conqueror",
+   "Merchant trafficking Lv42",
+   "Lv45 poacher",
+   "Soldiers raid offices (Lv55)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Southwest Merida",
+  "page": "Southwest Merida",
+  "reach": "Merida Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Red Flower 2",
+   "Repeatedly pointed rock rock"
+  ],
+  "collection": [
+   "Common Grass",
+   "Large Leaves",
+   "Boulders",
+   "Sisal",
+   "Bark"
+  ],
+  "procurement": [
+   "Strange fruit grass",
+   "Cactus",
+   "Exotic Fruit",
+   "Sweet Potatoe",
+   "Corn"
+  ],
+  "search": [
+   "Halberd spear goldsmith cutlass blade of grass spill",
+   "Common Grass",
+   "Wood spear",
+   "Dull longsword",
+   "Golden halberd",
+   "Rusty short sword",
+   "Hunter's spear",
+   "Dull cutlass"
+  ],
+  "enemies": [
+   "Robbers Yucatan Lv37",
+   "Caribbean poacher Lv38",
+   "Salinas gang Lv41"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Inland Yucatan Peninsula",
+  "page": "Inland Yucatan Peninsula",
+  "reach": "Nishi Minami inland Merida / Aki Aya waterless",
+  "at": null,
+  "landmarks": [
+   "2 slanted rock rock layers",
+   "Red Flower"
+  ],
+  "collection": [
+   "Grass",
+   "leaves a huge rock giant bark Mayanburu Ishimaru Hutoshi"
+  ],
+  "procurement": [
+   "Strange fruit stone corn plant"
+  ],
+  "search": [],
+  "enemies": [
+   "Robbers Yucatan Lv37",
+   "Salinas gang Lv46",
+   "Salinas Lv52"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "South Veracruz",
+  "page": "South Veracruz",
+  "reach": "Veracruz Gatekeeper",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Bark",
+   "leaves",
+   "a huge rock giant",
+   "Sisal",
+   "Common Grass"
+  ],
+  "procurement": [
+   "Strange fruit grass Satsumaimosabotentoumorokoshi"
+  ],
+  "search": [
+   "Spear",
+   "Hunter",
+   "Rusty short sword",
+   "Longsword",
+   "Dull longsword",
+   "Hunter's spear",
+   "Choncheros hair ornaments",
+   "Wood spear"
+  ],
+  "enemies": [
+   "Buccaneer Lv36",
+   "Sierra Madre Lv38 Bandit",
+   "Valverde family Lv41"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Maya lowland",
+  "page": "Maya lowland",
+  "reach": "Southern Veracruz outback / Star Wars",
+  "at": null,
+  "landmarks": [
+   "Red Flower"
+  ],
+  "collection": [
+   "Grass",
+   "leaves a huge rock giant bark Mayanburu Ishimaru Hutoshi"
+  ],
+  "procurement": [
+   "Strange corn plant stone fruit"
+  ],
+  "search": [
+   "For the hunter spears Koncherosu Uipiru",
+   "ropa for Koncherosu",
+   "Dull longsword",
+   "Rusty short sword",
+   "Br /"
+  ],
+  "enemies": [
+   "Lv39 robbing team",
+   "Valverde family Lv44",
+   "Valverde Lv51"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Southeast Veracruz",
+  "page": "Southeast Veracruz",
+  "reach": "Veracruz Gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Huge tree"
+  ],
+  "collection": [
+   "Grass",
+   "Bark",
+   "Large leaves",
+   "Sisal"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Corn",
+   "Sweet Potatoes",
+   "Exotic Fruit",
+   "Cactus"
+  ],
+  "search": [
+   "Konchurosu spear",
+   "Hunter's spear",
+   "Dull cutlass",
+   "Rusty short sword",
+   "Dull longsword",
+   "Choncheros hair ornaments"
+  ],
+  "enemies": [
+   "Lv37 Bounty Lv37",
+   "Sierra Madre Lv38",
+   "Felix Gang Lv40"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Tenochtitlan",
+  "page": "Tenochtitlan",
+  "reach": "Azuma Minami outback Veracruz",
+  "at": null,
+  "landmarks": [],
+  "collection": [],
+  "procurement": [],
+  "search": [],
+  "enemies": []
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Mexico",
+  "name": "Colorado Plateau",
+  "page": "Colorado Plateau",
+  "reach": "12143,3637",
+  "at": [
+   12143,
+   3637
+  ],
+  "landmarks": [
+   "Pointed Boulder",
+   "Stacked Boulders",
+   "Large Boulders",
+   "Camp Site"
+  ],
+  "collection": [
+   "Sand",
+   "Rocks",
+   "Exotic Fruit"
+  ],
+  "procurement": [
+   "Sand",
+   "Rocks",
+   "Stone",
+   "Boulders",
+   "Black Ore",
+   "Red Ore"
+  ],
+  "search": [
+   "Traveller's notes",
+   "Adventurer's notes",
+   "Wood spear",
+   "Leather Mantle r13"
+  ],
+  "enemies": [
+   "Colorado Thief Lv40 (spear)",
+   "Colorado Bandit Lv40 (bow)",
+   "Banished Pioneer Lv42 (club)",
+   "Roaming Pioneer Lv43 (gun)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "",
+  "name": "Southwest coast of the Gulf of Mexico",
+  "page": "Southwest coast of the Gulf of Mexico",
+  "reach": "12014,3998",
+  "at": [
+   12014,
+   3998
+  ],
+  "landmarks": [],
+  "collection": [
+   "Sisal plant",
+   "leaves huge",
+   "wooden bark"
+  ],
+  "procurement": [
+   "Strange fruit",
+   "cactus plant",
+   "corn"
+  ],
+  "search": [
+   "Common Grass",
+   "Rusty short sword",
+   "Dull longsword",
+   "Dull cutlass"
+  ],
+  "enemies": [
+   "Thief Lv39",
+   "Campeche Desrter Lv41",
+   "Cordero bandits Lv43"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Southern Caribbean",
+  "name": "South America North Coast Plateau",
+  "page": "South America North Coast Plateau",
+  "reach": "13534,4398",
+  "at": [
+   13534,
+   4398
+  ],
+  "landmarks": [
+   "Upturned boulder Stacked boulders Pointed boulder"
+  ],
+  "collection": [
+   "White flower red flower plant"
+  ],
+  "procurement": [
+   "Nut grass"
+  ],
+  "search": [
+   "Dull longsword",
+   "Rusted estoc",
+   "Warrior's spear",
+   "Brave Warrior's spear"
+  ],
+  "enemies": [
+   "Baccania Lv10",
+   "Tortuga Bandit Lv18",
+   "Pakaraima Bandit Lv20",
+   "Baccania Lv24",
+   "Filibusche Lv26",
+   "Baccania Lv28"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Amazon river basin",
+  "name": "Upper Amazon",
+  "page": "Upper Amazon",
+  "reach": "13474,4918",
+  "at": [
+   13474,
+   4918
+  ],
+  "landmarks": [
+   "Table rock rock slant 2 large dead tree"
+  ],
+  "collection": [
+   "Rocks",
+   "Grass",
+   "Peanuts (r3)",
+   "Large leaves (r6)",
+   "Cacao",
+   "Bark (r8)",
+   "Pineapples (r6)",
+   "Tobacco (r6)"
+  ],
+  "procurement": [
+   "Rocks",
+   "Grass",
+   "Exotic fruit"
+  ],
+  "search": [
+   "Rusty short sword",
+   "Dull longsword",
+   "Wood spear",
+   "Hunter's spear",
+   "Napo's club (r11)",
+   "Fisherman's gear",
+   "Bougainvillea",
+   "Wood pipe",
+   "Ancient god's amulet (r15)"
+  ],
+  "enemies": [
+   "Amazon poachers Lv26 (gun)",
+   "Amazon poachers Lv32 (gun)",
+   "Plunderer Lv35 (spear)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Off Cape San Roque",
+  "name": "South America Northeast Coast",
+  "page": "South America Northeast Coast",
+  "reach": "14418,4926",
+  "at": [
+   14418,
+   4926
+  ],
+  "landmarks": [
+   "Giant Dead Tree"
+  ],
+  "collection": [
+   "Logs",
+   "Common Grass",
+   "Large Leaves",
+   "Bark"
+  ],
+  "procurement": [
+   "Common Grass",
+   "Jambu",
+   "Cassava",
+   "Tomatoes",
+   "Exotic Fruit"
+  ],
+  "search": [
+   "Rusty short sword",
+   "Dull cutlass",
+   "Hunter's spear"
+  ],
+  "enemies": [
+   "Tilakamb Bandit Lv40 (sword)",
+   "Wood Poacher Lv41 (axe)",
+   "Scoundrel Lv42 (spear)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Panama",
+  "name": "Panama Azuma Kita",
+  "page": "Panama Azuma Kita",
+  "reach": "Panama ??",
+  "at": null,
+  "landmarks": [
+   "Large boulder",
+   "Red Flowers",
+   "Swamp"
+  ],
+  "collection": [
+   "Grass",
+   "Stone",
+   "Vegetable oil",
+   "Red flowers",
+   "Black mud",
+   "Large leaves",
+   "Boulders",
+   "Bark"
+  ],
+  "procurement": [
+   "Grass",
+   "Rocks",
+   "Sand",
+   "Corn",
+   "Berries",
+   "Potato",
+   "Cricket"
+  ],
+  "search": [
+   "Wood spear",
+   "Hunter's spear",
+   "Extravagant necklace",
+   "Dull longsword",
+   "Dull cutlass",
+   "Rusty short sword",
+   "Great warrior spear"
+  ],
+  "enemies": [
+   "Lv46 Conqueror Lv46",
+   "Poacher Lv48",
+   "Adventurers Lv50"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Gulf of Panama",
+  "name": "South America North-West Coast Landing",
+  "page": "South America North-West Coast Landing",
+  "reach": "12667,4565",
+  "at": [
+   12667,
+   4565
+  ],
+  "landmarks": [
+   "Red flowers",
+   "Swamp",
+   "Diagonal boulder",
+   "Large boulder"
+  ],
+  "collection": [
+   "Grass",
+   "Stone",
+   "Rubber",
+   "Bark",
+   "Black-mud",
+   "Vegetable oil",
+   "Large leaves",
+   "Red flower",
+   "Green ore",
+   "Sand"
+  ],
+  "procurement": [
+   "Sand",
+   "grass",
+   "corn",
+   "Berries",
+   "Exotic fruit",
+   "Mice"
+  ],
+  "search": [
+   "Rusty short sword",
+   "Dull cutlass",
+   "Hunter's spear",
+   "Gold corona(R12)",
+   "Woden pipe",
+   "Extravagant necklace"
+  ],
+  "enemies": [
+   "Prasse Bandit Lv40"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Golfo de Tehuantepec",
+  "name": "Guatemala Azuma Kita",
+  "page": "Guatemala Azuma Kita",
+  "reach": "Guatemala ??",
+  "at": null,
+  "landmarks": [
+   "?? red diagonal superimposed rock boulder ruins"
+  ],
+  "collection": [
+   "Grass",
+   "stone",
+   "clay bark dark red flower leaf vegetable oil sands giant logs"
+  ],
+  "procurement": [
+   "Grass",
+   "stone",
+   "sand",
+   "mushroom fruit cactus fruit strange"
+  ],
+  "search": [
+   "Sand",
+   "stone spear hunter gorgeous necklace memoir of an adventurer that spills cutlass blade short sword blade rusty longsword was spilled grass The headdress Koncherosu (R12)"
+  ],
+  "enemies": [
+   "Motagua Bandit Lv41",
+   "Exile prisoners Lv48",
+   "Poaching team Lv53"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Golfo de Tehuantepec",
+  "name": "Copan Kishikawa Kita",
+  "page": "Copan Kishikawa Kita",
+  "reach": "Azuma Kita outback Guatemala / It was in the back of the town",
+  "at": null,
+  "landmarks": [
+   "Repeatedly pointed rock rock rock rock slant table"
+  ],
+  "collection": [
+   "Log bark leaves a huge rock giant grass"
+  ],
+  "procurement": [
+   "Strange fruit cactus fruit grass mushrooms"
+  ],
+  "search": [
+   "Notes from a rusty short sword cutlass blade spill explorer name necklace gorgeous goldsmith halberd spear grass spear hunter"
+  ],
+  "enemies": [
+   "Patavona family Lv45",
+   "Patavona Lv 52"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Galapagos Islands",
+  "name": "Galapagos Island South Coast",
+  "page": "Galapagos Island South Coast",
+  "reach": "12096,4926",
+  "at": [
+   12096,
+   4926
+  ],
+  "landmarks": [
+   "Pointed Boulder x2",
+   "Stacked Boulders"
+  ],
+  "collection": [
+   "Grass",
+   "Vegetable oil",
+   "Rocks",
+   "White flower",
+   "Stone",
+   "Boulders"
+  ],
+  "procurement": [
+   "Grass",
+   "Rocks",
+   "Berries",
+   "Cactuses"
+  ],
+  "search": [
+   "Rusty short sword",
+   "Iron wire hunting net",
+   "Hunter's spear",
+   "Expert fishermen gear",
+   "Famous explorer's notes",
+   "Telescope",
+   "Dull Cutlass"
+  ],
+  "enemies": [
+   "Deserter Lv35 (spear)",
+   "Poacher Lv38 (gun)",
+   "Bounty Lv45 (sword)"
+  ]
+ },
+ {
+  "region": "Caribbean",
+  "area": "Galapagos Islands",
+  "name": "Galapagos Island Interior",
+  "page": "Galapagos Island Interior",
+  "reach": "",
+  "at": null,
+  "landmarks": [
+   "Pointed boulder",
+   "Table boulder",
+   "Diagonal boulder",
+   "Large boulder"
+  ],
+  "collection": [
+   "Rocks",
+   "Red flowers",
+   "Boulders",
+   "Vegetable oil"
+  ],
+  "procurement": [
+   "Rocks",
+   "Berries",
+   "Cactus"
+  ],
+  "search": [
+   "Iron wire hunting net",
+   "Telescope",
+   "Famous explorer's notes",
+   "Extravagant necklace",
+   "Dull longsword",
+   "Rusty short sword"
+  ],
+  "enemies": [
+   "Raven gang Lv40 (sword)",
+   "Raven Lv48 (club)"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Buenos Aires Off",
+  "name": "South America Southeast Coast",
+  "page": "South America Southeast Coast",
+  "reach": "14122,5930",
+  "at": [
+   14122,
+   5930
+  ],
+  "landmarks": [
+   "Pointy red flower rock boulder"
+  ],
+  "collection": [
+   "Grass leaves a huge rock giant bark"
+  ],
+  "procurement": [
+   "Strange fruit grass Tomatokyassaba Janbu"
+  ],
+  "search": [
+   "Kung hunter spear spear Camaro Cap National Thurs Sword Long Sword Short rusty blade rusty cutlass was spilled grass"
+  ],
+  "enemies": [
+   "Mar Lv45 Bandit",
+   "Traders close Lv47",
+   "Lv48 Bandeirantesu"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Chile Basin",
+  "name": "South America Southwest Coast",
+  "page": "South America Southwest Coast",
+  "reach": "12950,6618",
+  "at": [
+   12950,
+   6618
+  ],
+  "landmarks": [
+   "Stacked Boulders",
+   "Upturned Boulder",
+   "Giant Dead Tree",
+   "Pointed Boulder"
+  ],
+  "collection": [
+   "Rocks",
+   "Logs",
+   "Boulders",
+   "Stone",
+   "Black Mud",
+   "White ore",
+   "Black ore",
+   "Honey"
+  ],
+  "procurement": [
+   "Rocks"
+  ],
+  "search": [
+   "Adventurer's notes",
+   "Hunter's spear",
+   "Rusty short sword",
+   "Dull cutlass",
+   "Wood spear",
+   "Iron wire hunting  net",
+   "Dull longsword"
+  ],
+  "enemies": [
+   "Lv38 Yaima Bandit",
+   "Lv40 Lanning Bandit",
+   "Lv42 Orthorno Bandit"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Peru Basin",
+  "name": "Northwest Copiapo",
+  "page": "Northwest Copiapo",
+  "reach": "Copiapo",
+  "at": null,
+  "landmarks": [
+   "Shack",
+   "Mammal bones",
+   "Upturned boulder",
+   "Human bones"
+  ],
+  "collection": [
+   "Sand",
+   "logs",
+   "Copper ore",
+   "Iron ore",
+   "White ore"
+  ],
+  "procurement": [
+   "Sand",
+   "Alpacas",
+   "Potatoes",
+   "Quinoa",
+   "Ants"
+  ],
+  "search": [
+   "Brave warrior spear",
+   "Expert fisherman gear",
+   "Hunter's spear",
+   "Iron wire hunting net",
+   "Inca tribal hats (r13)",
+   "Inca kerchief (r13)"
+  ],
+  "enemies": [
+   "Garan Bandit Lv42 (gun)",
+   "Regional Pirate Lv52 (club)"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Peru Basin",
+  "name": "North Lima",
+  "page": "North Lima",
+  "reach": "Lima ??",
+  "at": null,
+  "landmarks": [
+   "Upside down rock 2",
+   "Repeatedly pointed rock rock"
+  ],
+  "collection": [
+   "Ishimaru Hutoshi black mud honey black stone ore"
+  ],
+  "procurement": [
+   "Stone Kinuaarupakajagaimo"
+  ],
+  "search": [
+   "Brave warrior hunter spear spear spear fishing wire into capture nets of fishermen Thurs skilled stone",
+   "Inca tunic ? (R12)"
+  ],
+  "enemies": [
+   "Lv35 conqueror",
+   "Lv40 Urubamba River Pirates",
+   "Lv55 bounty"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Peru Basin",
+  "name": "Cusco",
+  "page": "Cusco",
+  "reach": "Outback North Lima / City of unexplored / ( Andes towering over the city )",
+  "at": null,
+  "landmarks": [],
+  "collection": [],
+  "procurement": [],
+  "search": [],
+  "enemies": []
+ },
+ {
+  "region": "South America",
+  "area": "Peru Basin",
+  "name": "Northeast Lima",
+  "page": "Northeast Lima",
+  "reach": "Lima ??",
+  "at": null,
+  "landmarks": [
+   "(2x) Pointed boulder",
+   "Stacked Boulders",
+   "Giant Dead Tree"
+  ],
+  "collection": [],
+  "procurement": [],
+  "search": [
+   "Wood spear",
+   "Iron-wire hunting net",
+   "Expert fisherman's gear",
+   "Hunter's spear",
+   "Inca vestido (r12)"
+  ],
+  "enemies": [
+   "Inca Warrior Lv36",
+   "Aussangat Bandit Lv42 (sword)",
+   "Wankayo Thief Lv45 (sword)",
+   "Poacher Lv56 (rare)"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Peru Basin",
+  "name": "Machu Picchu",
+  "page": "Machu Picchu",
+  "reach": "Azuma Kita outback Lima / Be wary of the Inca Empire / ( ceremonial place )",
+  "at": null,
+  "landmarks": [],
+  "collection": [],
+  "procurement": [],
+  "search": [],
+  "enemies": []
+ },
+ {
+  "region": "South America",
+  "area": "Eastern Pacific Basin",
+  "name": "Kishi Nishi Rapa Nui",
+  "page": "Kishi Nishi Rapa Nui",
+  "reach": "11406,5686",
+  "at": [
+   11406,
+   5686
+  ],
+  "landmarks": [
+   "Table rock layers Ooiwa Iwanuma"
+  ],
+  "collection": [
+   "Grass",
+   "black mineral mud logs black ore white sand stone"
+  ],
+  "procurement": [
+   "Sweet Grass Sand"
+  ],
+  "search": [
+   "Stone",
+   "grass",
+   "spear hunter spear blade Thurs cutlass was spilled into wire nets caught short rusty sword blade longsword of sand spill",
+   "Feather hat"
+  ],
+  "enemies": [
+   "Correia gang Lv41",
+   "Lv45 robbing team",
+   "Adventurers Lv54"
+  ]
+ },
+ {
+  "region": "South America",
+  "area": "Eastern Pacific Basin",
+  "name": "Rapa Nui outback",
+  "page": "Rapa Nui outback",
+  "reach": "Kishi Nishi outback Rapa Nui / Looking for Hawaiki",
+  "at": null,
+  "landmarks": [
+   "Flowers red rock boulder rock slant stack"
+  ],
+  "collection": [
+   "Stone",
+   "grass",
+   "red flowers black mud vegetable oil sands ore white stone log"
+  ],
+  "procurement": [
+   "Nut grass gravel"
+  ],
+  "search": [
+   "Stone",
+   "grass",
+   "spear spear hunter Thurs memoir of an adventurer adventurer Daunjinguroddo of the spill cutlass sword blade edge short rusty longsword was spilled sand",
+   "Great Warrior Spear"
+  ],
+  "enemies": [
+   "Correia gang Lv41",
+   "Correia Lv56"
+  ]
+ },
+ {
+  "region": "North America",
+  "area": "Terra Nova offshore",
+  "name": "Newfoundland North Coast",
+  "page": "Newfoundland North Coast",
+  "reach": "13283,2173",
+  "at": [
+   13283,
+   2173
+  ],
+  "landmarks": [
+   "Layered rock boulder trail camp Ipponsugi"
+  ],
+  "collection": [
+   "Rocks",
+   "Boulders",
+   "Logs",
+   "Cranberries",
+   "White Ore"
+  ],
+  "procurement": [
+   "Rocks",
+   "berries",
+   "mushroom",
+   "Exotic fruit"
+  ],
+  "search": [
+   "Famous explorer's notes",
+   "Dull cutlass",
+   "Hunter's spear",
+   "Feathered headband",
+   "Leather tunic"
+  ],
+  "enemies": [
+   "Lv37 bandit",
+   "Lv40 pioneer collapse",
+   "Wataru Amane pirate Lv40"
+  ]
+ },
+ {
+  "region": "North America",
+  "area": "Terra Nova Inland",
+  "name": "Vinland",
+  "page": "Vinland",
+  "reach": "",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Grass",
+   "Logs",
+   "Boulders",
+   "White ore",
+   "Yellow ore"
+  ],
+  "procurement": [
+   "Grass",
+   "Mushrooms",
+   "Berries",
+   "Exotic fruit"
+  ],
+  "search": [
+   "Hunter's spear",
+   "Shipwright saw",
+   "Prospectors dowsing rod",
+   "Expert fisherman's gear",
+   "Hair band",
+   "Dull cutlass"
+  ],
+  "enemies": [
+   "Bandit Lv37",
+   "Gang Lv38",
+   "Richard's crew Lv40",
+   "Richard Lv49"
+  ]
+ },
+ {
+  "region": "North America",
+  "area": "Off Cape Cod",
+  "name": "North America East Coast Landing",
+  "page": "North America East Coast Landing",
+  "reach": "13086,2797",
+  "at": [
+   13086,
+   2797
+  ],
+  "landmarks": [
+   "Table rock",
+   "Pointed Boulder",
+   "Dead Tree"
+  ],
+  "collection": [
+   "Logs",
+   "Rocks",
+   "Coal",
+   "Lumber",
+   "Stone",
+   "Cranberry"
+  ],
+  "procurement": [
+   "Rocks",
+   "Exotic Fruit",
+   "Wild Rabbit"
+  ],
+  "search": [
+   "Wood spear",
+   "Famous explorer's notes",
+   "Hunter's spear",
+   "Moccasins",
+   "Feathered Bonnet"
+  ],
+  "enemies": [
+   "Bandit Lv35 (bow)",
+   "Robber Lv38 (axe)",
+   "Lawless Colonist Lv42 (axe)"
+  ]
+ },
+ {
+  "region": "North America",
+  "area": "Bermuda Offshore",
+  "name": "Southeastern coast of North America",
+  "page": "Southeastern coast of North America",
+  "reach": "12714,3565",
+  "at": [
+   12714,
+   3565
+  ],
+  "landmarks": [
+   "Drilling vertical tilting shack red rock Saracennia Flowers"
+  ],
+  "collection": [
+   "Common Grass",
+   "Boulders",
+   "Logs",
+   "Tobacco",
+   "Large leaves",
+   "Bark",
+   "Black mud",
+   "Cotton"
+  ],
+  "procurement": [
+   "Berries",
+   "Exotic Fruit"
+  ],
+  "search": [
+   "Traveller's notes",
+   "Famous explorer's notes",
+   "Dull longsword",
+   "Wood spear",
+   "Iron Axe",
+   "Poncho dress r13",
+   "Warrior Feathers r13"
+  ],
+  "enemies": [
+   "Thief Lv37 (spear)",
+   "Robber Lv38 (axe)",
+   "Regional Pirate Lv40 (gun)",
+   "Caribbean Bandit Lv42 (axe)"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Bay of Bengal",
+  "name": "North of Pegu",
+  "page": "North of Pegu",
+  "reach": "Pegu ??",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "The red flowers black mud Ishimaru Hutoshi vegetable oil sands plant"
+  ],
+  "procurement": [
+   "Sweet soy nuts and rice worms real strange mushroom stone sand grass"
+  ],
+  "search": [
+   "Thurs spear spear hunter was spilled cutlass blade short sword rusty longsword was spilled grass cutting stone",
+   "Common grass",
+   "Rocks"
+  ],
+  "enemies": [
+   "Arakan Lv37 Bandit",
+   "Birautan Lv38 Bandit",
+   "Dauna Lv39 Bandit",
+   "Merchant trafficking Lv53"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Bay of Bengal",
+  "name": "Local Pagan",
+  "page": "Local Pagan",
+  "reach": "Pegu north outback / Line tower earth",
+  "at": null,
+  "landmarks": [
+   "Red rock boulder giant dead tree flowers obliquely"
+  ],
+  "collection": [
+   "Vegetable oil red flowers black mud logs black mineral sand ore a white stone rock grass"
+  ],
+  "procurement": [
+   "Grass sand stone fruit"
+  ],
+  "search": [
+   "Gorgeous necklace of great warrior spear spear spear hunter Thurs memoir of an adventurer adventurer dowsing rods in a cutlass blade spill the spill edge sword Long Sword Short grass rusty sand stone"
+  ],
+  "enemies": [
+   "Kreis gang Lv40",
+   "Kreis Lv54"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Bay of Bengal",
+  "name": "Bay of Bengal North Coast",
+  "page": "Bay of Bengal North Coast",
+  "reach": "4140,3920",
+  "at": [
+   4140,
+   3920
+  ],
+  "landmarks": [
+   "Upturned boulder",
+   "Giant dead tree",
+   "pointed boulder",
+   "diagonal boulder",
+   "stacked boulders"
+  ],
+  "collection": [],
+  "procurement": [
+   "Turnips",
+   "Mushrooms"
+  ],
+  "search": [],
+  "enemies": [
+   "Benzema gang Lv36",
+   "Benzema gang Lv37",
+   "Benzema Lv40"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Bay of Bengal",
+  "name": "Bay of Bengal Northeast Coast",
+  "page": "Bay of Bengal Northeast Coast",
+  "reach": "4220,3980",
+  "at": [
+   4220,
+   3980
+  ],
+  "landmarks": [],
+  "collection": [],
+  "procurement": [
+   "Turnips",
+   "Mushrooms"
+  ],
+  "search": [],
+  "enemies": []
+ },
+ {
+  "region": "South East Asia",
+  "area": "Central Indian Ocean",
+  "name": "Southwest coast of Sumatra",
+  "page": "Southwest coast of Sumatra",
+  "reach": "4496,4911",
+  "at": [
+   4496,
+   4911
+  ],
+  "landmarks": [
+   "Red Flower 2",
+   "Oblique rock boulder"
+  ],
+  "collection": [
+   "Vegetable oil Papaiyadorianbanana the red sand stone flowers grass black mud"
+  ],
+  "procurement": [
+   "Strange fruit cricket sand stone tree fruit sweet rice grass"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace was spilled cutlass blade short sword rusty longsword was spilled grass cutting stone"
+  ],
+  "enemies": [
+   "Tarakumau Lv38 Bandit",
+   "Sumatra Lv40 Bandit",
+   "San Lv42 Bandit Bali",
+   "Soldiers raid offices (Lv50)",
+   "Lv53 conqueror"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Java Sea",
+  "name": "Malacca Nishi Kita",
+  "page": "Malacca Nishi Kita",
+  "reach": "Malacca ??",
+  "at": null,
+  "landmarks": [
+   "Oiwa two huge dead tree",
+   "Rock layers"
+  ],
+  "collection": [
+   "Black ore ore ore wooden yellow red grass"
+  ],
+  "procurement": [
+   "Real sweet rice grass strange worms"
+  ],
+  "search": [
+   "Rungusudoresu skilled spear fisherman fishing spear hunter was spilled Thurs cutlass sword cutting edge short rusty longsword was spilled grass",
+   "Common grass"
+  ],
+  "enemies": [
+   "Murray Lv39 Bandit",
+   "Tahan Lv41 Bandit",
+   "Lv54 conqueror"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Java Sea",
+  "name": "Kishi Kita Island",
+  "page": "Kishi Kita Island",
+  "reach": "5011,4996",
+  "at": [
+   5011,
+   4996
+  ],
+  "landmarks": [
+   "2 slanted rock boulder ruins"
+  ],
+  "collection": [
+   "Grass stone Papaiyadorianbanana"
+  ],
+  "procurement": [
+   "Strange fruit sweet rice wheat grass stone tree fruit"
+  ],
+  "search": [
+   "Dayak Warrior Terra gorgeous necklace spear spear hunter was spilled Thurs cutlass sword blade cutting short a rusty longsword was spilled grass"
+  ],
+  "enemies": [
+   "Pangurango Lv36 Bandit",
+   "Suratome Lv41 Bandit",
+   "Java Lv44 Bandit",
+   "Lv53 poacher"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Java Sea",
+  "name": "Outback Java",
+  "page": "Outback Java",
+  "reach": "Outback Java Kishi Kita / Ruins slept",
+  "at": null,
+  "landmarks": [
+   "Red Flower 2",
+   "Table rock boulder"
+  ],
+  "collection": [
+   "White mineral oil",
+   "black mud logs black ore a red stone flower plant grass Sand Stone"
+  ],
+  "procurement": [
+   "Grass sand stone fruit"
+  ],
+  "search": [
+   "Gorgeous necklace of great warrior spear spear spear hunter Thurs memoir of an adventurer adventurer dowsing rods in a cutlass blade spill the spill edge sword Long Sword Short grass rusty sand stone"
+  ],
+  "enemies": [
+   "Lv41 Halen gang",
+   "Lv56 Halen"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Gulf of Thailand",
+  "name": "Nishi Kita Yadein",
+  "page": "Nishi Kita Yadein",
+  "reach": "Yadein ??",
+  "at": null,
+  "landmarks": [
+   "Oiwa two huge dead tree",
+   "Red Flower"
+  ],
+  "collection": [
+   "The red flowers black mud sand stone wooden vegetable oil plant"
+  ],
+  "procurement": [
+   "Real sweet soy nuts strange worms mushroom rice grass sand stone"
+  ],
+  "search": [
+   "Spear spear hunter Rungusudoresu gorgeous necklace was spilled Thurs cutlass blade short sword blade rusty longsword was spilled grass sand stone"
+  ],
+  "enemies": [
+   "Donraku Lv40 Bandit",
+   "Mekong Pirates Lv43",
+   "Lv53 looter"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Gulf of Thailand",
+  "name": "Near Siem Reap",
+  "page": "Near Siem Reap",
+  "reach": "Nishi Kita Yadein outback / Eternal Smile",
+  "at": null,
+  "landmarks": [
+   "Table rock rock slant 2",
+   "Red Flower"
+  ],
+  "collection": [
+   "Red flower black mud beehive honey vegetable oil sand stone rock grass"
+  ],
+  "procurement": [
+   "Sand stone fruit plants"
+  ],
+  "search": [
+   "Spear spear hunter Rungusudoresu gorgeous necklace was spilled Thurs cutlass blade short sword rusty longsword was spilled grass cutting stone"
+  ],
+  "enemies": [
+   "Barents family Lv40",
+   "Barents Lv56"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Celebes Sea",
+  "name": "Azuma Minami Brunei",
+  "page": "Azuma Minami Brunei",
+  "reach": "Brunei ??",
+  "at": null,
+  "landmarks": [
+   "Table ?? peaked red rock ruins"
+  ],
+  "collection": [
+   "Red flower blue black mud mineral ore plant oil sand stone logs the yellow grass"
+  ],
+  "procurement": [
+   "Strange fruit nut potato rice grass stone sand worms"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace cutlass blade was spilled into wire nets catch the spill edge sword Long Sword Short grass rusty sand stone"
+  ],
+  "enemies": [
+   "Brunei Lv38 Bandit",
+   "Rajan Lv42 River Pirates",
+   "Lv54 poacher"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Celebes Sea",
+  "name": "Kishi Azuma Celebes",
+  "page": "Kishi Azuma Celebes",
+  "reach": "5584,4821",
+  "at": [
+   5584,
+   4821
+  ],
+  "landmarks": [
+   "Two peaked rocks",
+   "?? red table"
+  ],
+  "collection": [
+   "Vegetable oil sand stone Papaiyadorianbanana red flowers grass black mud"
+  ],
+  "procurement": [
+   "Strange fruit nuts rice potato worm grass sand stone"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace was spilled cutlass blade short sword blade rusty longsword was spilled grass sand stone"
+  ],
+  "enemies": [
+   "Celebes Lv39 Bandit",
+   "Touchi Lv45 Bandit",
+   "Wataru Amane pirate Lv53"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "East Caroline Basin",
+  "name": "Kishi Minami New Guinea",
+  "page": "Kishi Minami New Guinea",
+  "reach": "6482,5074",
+  "at": [
+   6482,
+   5074
+  ],
+  "landmarks": [],
+  "collection": [
+   "Gold dust copper ore mineral blue mineral yellow leaf vegetable oil giant red flowers have mud rocks sand grass Hutoshi Kuromaru"
+  ],
+  "procurement": [
+   "Sand stone fruit strange mushroom nut grass"
+  ],
+  "search": [
+   "Chris Hunter Lance dowsing rods in spectacular necklace memoir of an adventurer adventurer cutlass blade was spilling the spill edge sword Long Sword Rusty Short grass"
+  ],
+  "enemies": [
+   "Lv38 Fly River Pirates",
+   "Thief Lv42 Kiriwa",
+   "Adventurers Lv54"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Melanesia Basin",
+  "name": "Kishi Minami Pohnpei",
+  "page": "Kishi Minami Pohnpei",
+  "reach": "7236,4511",
+  "at": [
+   7236,
+   4511
+  ],
+  "landmarks": [
+   "Diagonally layered rock rock rock boulder giant dead tree peaked"
+  ],
+  "collection": [
+   "Leaf vegetable oil",
+   "iron ore giant wooden hive grass yellow"
+  ],
+  "procurement": [
+   "Strange fruit nut grass mushrooms"
+  ],
+  "search": [
+   "Gorgeous necklace memoir of a hunter spear spear Thurs explorer name speculator net capture of dowsing rods into wire grass traveler's memoir memoir of an adventurer"
+  ],
+  "enemies": [
+   "Nanaraudo Lv44 Bandit",
+   "Anpeniro Lv46 Bandit",
+   "Lv49 bounty"
+  ]
+ },
+ {
+  "region": "South East Asia",
+  "area": "Melanesia Basin",
+  "name": "Pohnpei outback",
+  "page": "Pohnpei outback",
+  "reach": "Kishi Minami back Pohnpei / City of Stone Masonry",
+  "at": null,
+  "landmarks": [
+   "Deadwood huge rock boulder ruins peaked"
+  ],
+  "collection": [
+   "Leaves a huge black stone ore plant vegetable oil logs"
+  ],
+  "procurement": [
+   "Strange fruit nut grass mushrooms"
+  ],
+  "search": [
+   "Gorgeous necklace Lined steel spear hunters capture network capture network wire into the memoir of an adventurer Longsword rusty short sword blade spilling memoir of grass travelers"
+  ],
+  "enemies": [
+   "Hansen Crew Lv48",
+   "Hansen Lv53"
+  ]
+ },
+ {
+  "region": "Oceania",
+  "area": "Basin, Western Australia",
+  "name": "Northwest coast of Australia",
+  "page": "Northwest coast of Australia",
+  "reach": "5814,6002",
+  "at": [
+   5814,
+   6002
+  ],
+  "landmarks": [],
+  "collection": [
+   "Zinc ore copper ore lead ore gold dust stone beehive grass"
+  ],
+  "procurement": [
+   "Sand worm nut grass mushrooms"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace was spilled cutlass blade short sword blade rusty longsword was spilled grass",
+   "Papua",
+   "Papuahea"
+  ],
+  "enemies": [
+   "Lv37 Dekure River Pirates",
+   "Ord Bandit Lv38",
+   "Dokkureru Lv39 Bandit",
+   "Lv54 poacher"
+  ]
+ },
+ {
+  "region": "Oceania",
+  "area": "Basin, Western Australia",
+  "name": "Around Uluru",
+  "page": "Around Uluru",
+  "reach": "Outback northwest coast of Australia / Across the desert sanctuary",
+  "at": null,
+  "landmarks": [
+   "White diagonal layered rock table rock ??"
+  ],
+  "collection": [
+   "The white flowers black mud pan vegetable oil and iron ore copper ore lead ore plant sand stone"
+  ],
+  "procurement": [
+   "Sand stone fruit worm grass"
+  ],
+  "search": [
+   "The memoir of an adventurer adventurer Daunjinguroddo hunter spear spear blade spill Thurs Cutlass was a short sword blade rusty longsword was spilled"
+  ],
+  "enemies": [
+   "Bosch gang Lv40",
+   "Bosch Lv54"
+  ]
+ },
+ {
+  "region": "Oceania",
+  "area": "Tasman Sea",
+  "name": "North Hobart",
+  "page": "North Hobart",
+  "reach": "Hobart ??",
+  "at": null,
+  "landmarks": [
+   "Flowers red swamp ruins rock layers"
+  ],
+  "collection": [
+   "Red flower red leaf mineral ore giant blue beehive vegetable oil",
+   "the black mud",
+   "sand grass"
+  ],
+  "procurement": [
+   "Real strange sandstone mushroom nut grass"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace was spilled cutlass blade short sword blade rusty longsword was spilled grass sand stone",
+   "Doba"
+  ],
+  "enemies": [
+   "Derwent River Tribe Lv39",
+   "Ossa Lv40 Bandit",
+   "Lv54 bounty"
+  ]
+ },
+ {
+  "region": "Oceania",
+  "area": "Tasman Sea",
+  "name": "West Wanganui",
+  "page": "West Wanganui",
+  "reach": "Wanganui gatekeeper",
+  "at": null,
+  "landmarks": [
+   "Two large rocks stacked dry wood",
+   "Oiwa"
+  ],
+  "collection": [
+   "Red leaf green ore ore giant black mud beehive grass vegetable oil"
+  ],
+  "procurement": [
+   "Real strange mushroom fruit plants"
+  ],
+  "search": [
+   "Thurs spear spear hunter gorgeous necklace was spilled cutlass blade short sword blade rusty longsword was spilled grass",
+   "Feather hat"
+  ],
+  "enemies": [
+   "Taranaki Lv38 Bandit",
+   "Ruapepu Lv42 Bandit",
+   "Taupo Lv44 Bandit",
+   "Lv54 conqueror"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Kita Nagasaki",
+  "page": "Kita Nagasaki",
+  "reach": "Nagasaki ??",
+  "at": null,
+  "landmarks": [
+   "Diagonally layered rock rock giant dead tree house"
+  ],
+  "collection": [
+   "Graphite timber vegetable oil plant"
+  ],
+  "procurement": [
+   "Soybean plant taro rice"
+  ],
+  "search": [
+   "? skilled fisherman fishing nets Kosode capture iron ax Lined steel plant monocle Simple Telescopes for the investigation (four liquor trade protection Durable 20 +1)"
+  ],
+  "enemies": [
+   "Lv45 burglar",
+   "Thief Lv48",
+   "Lv54 person of hands"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Kishi Nishi Japanese Islands",
+  "page": "Kishi Nishi Japanese Islands",
+  "reach": "(6271,3320) / Sanin around",
+  "at": [
+   6271,
+   3320
+  ],
+  "landmarks": [
+   "Huge boulder rock layers shed deadwood"
+  ],
+  "collection": [
+   "Lacquer flower asbestos and iron ore"
+  ],
+  "procurement": [
+   "Taro",
+   "red bean rice stone horse pig"
+  ],
+  "search": [
+   "Stone straw sandals (R10)",
+   "Sandalwood fan (R5)",
+   "Spear of the Hunter (R4)",
+   "The speculator dowsing rods (R2)",
+   "Traveler's memoir (R1)",
+   "Matchlock (R9)",
+   "Lined steel net capture (R3)"
+  ],
+  "enemies": [
+   "Merchant trafficking Lv42",
+   "Lv52 bounty",
+   "Lv54 person of hands"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Southeastern coast of Japan Islands",
+  "page": "Southeastern coast of Japan Islands",
+  "reach": "(6427,3368) / Around Nagoya",
+  "at": [
+   6427,
+   3368
+  ],
+  "landmarks": [
+   "Pixy rock rock rock boulder Ipponsugi reverse angle"
+  ],
+  "collection": [
+   "Grass linen cotton bark graphite"
+  ],
+  "procurement": [
+   "Pig red bean rice mushroom plant"
+  ],
+  "search": [
+   "Capture network wire into a memorandum of dowsing rods adventurer travelers spear grass sandals",
+   "Hunadaiku saws"
+  ],
+  "enemies": [
+   "Merchant trafficking Lv42",
+   "Lv45 burglar",
+   "Thief Lv48",
+   "(Iga Shinobu)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Omi",
+  "page": "Omi",
+  "reach": "Japanese islands southeastern coast hinterland",
+  "at": null,
+  "landmarks": [
+   "Oiwa pointy rock table rock"
+  ],
+  "collection": [
+   "Hemp cotton graphite stone bark (white flowers)"
+  ],
+  "procurement": [
+   "Red bean rice mushroom stone pig"
+  ],
+  "search": [
+   "Thurs ?? spears skirt coat steel wire nets caught dowsing rods into the rock adventurer travelers memoir (firearms +1, R14)",
+   "Iron ax"
+  ],
+  "enemies": [
+   "Master Lv52",
+   "Lv60 Swordsman"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Edo North",
+  "page": "Edo North",
+  "reach": "Edo ??",
+  "at": null,
+  "landmarks": [
+   "Diagonal red rock table ?? Ipponsugi"
+  ],
+  "collection": [
+   "Wood Lacquer cotton grass"
+  ],
+  "procurement": [
+   "Red bean rice mushroom grass horse"
+  ],
+  "search": [
+   "Thurs spear spear hunter survey telescope for simplified ???? monocle grass memoir of an adventurer"
+  ],
+  "enemies": [
+   "Thief Lv48",
+   "Wataru Amane pirate Lv52",
+   "Lv54 person of hands"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Southeastern Taiwan coast",
+  "page": "Southeastern Taiwan coast",
+  "reach": "",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Graphite iron ore plant hemp stone"
+  ],
+  "procurement": [
+   "Stone mushroom onion rice grass"
+  ],
+  "search": [
+   "Thurs spears caught bedsores ? Lined steel net of the speculator quadrant dowsing rods (sword +1, R12)",
+   "Ji (Spear Attack Strength 35 Endurance 60, R9)",
+   "? Tsuten crown (R11)"
+  ],
+  "enemies": [
+   "Lv47 Assassin",
+   "Wataru Amane pirate Lv58",
+   "(Sniper)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Azuma Minami freshwater",
+  "page": "Azuma Minami freshwater",
+  "reach": "Freshwater ??",
+  "at": null,
+  "landmarks": [
+   "Red Mage ?? Oiwa"
+  ],
+  "collection": [
+   "Cotton wood and iron ore plant vegetable oil"
+  ],
+  "procurement": [
+   "Tamanegibutaniwatori rice grass"
+  ],
+  "search": [
+   "Teaching art book ax steel sails of fishermen fishing operations research expert for the monocle spear hunter oscillating fan walking shoes feather grass"
+  ],
+  "enemies": [
+   "Lv45 poacher",
+   "Lv55 deserter",
+   "(Pirate latency)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Kasai freshwater",
+  "page": "Kasai freshwater",
+  "reach": "?? inland freshwater",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Cotton wood and iron ore plant vegetable oil"
+  ],
+  "procurement": [
+   "Tamanegibutaniwatori rice grass"
+  ],
+  "search": [
+   "? straight skirt spear hunters clothing depth teaching book art wing sail monocle fan operation for the investigation of Hunadaiku saw grass (visible +1, R14)"
+  ],
+  "enemies": [
+   "Rutten family Lv51",
+   "Rutten Lv57"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Kishi Kita Korea",
+  "page": "Kishi Kita Korea",
+  "reach": "",
+  "at": null,
+  "landmarks": [
+   "Table rock white flowers layered rock"
+  ],
+  "collection": [
+   "Graphite iron ore stone hemp"
+  ],
+  "procurement": [
+   "Stone Niwatoriumatamanegi"
+  ],
+  "search": [
+   "Simple Network spear hunter Jangdo Kosshinayanmo telescope captured Lined steel quadrant"
+  ],
+  "enemies": [
+   "Lv42 thieves",
+   "Marauder Lv46",
+   "Wataru Amane pirate Lv52"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Kishi Nishi Korea",
+  "page": "Kishi Nishi Korea",
+  "reach": "",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Red flowers cotton grass vegetable oil"
+  ],
+  "procurement": [
+   "Cattle",
+   "horses and soybean plants"
+  ],
+  "search": [
+   "Notes from steel wire nets into Choruripu ? capture of adventurers saw the imposter of dowsing rods Hunadaiku",
+   "? me ??Sato (art sniper +1)"
+  ],
+  "enemies": [
+   "Marauder Lv46",
+   "Wataru Amane pirate Lv52",
+   "Lv52 robbing team"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "North Gongju",
+  "page": "North Gongju",
+  "reach": "Kishi Nishi inland peninsula",
+  "at": null,
+  "landmarks": [],
+  "collection": [
+   "Stone cotton vegetable oil"
+  ],
+  "procurement": [
+   "Cattle",
+   "horses and soy rock"
+  ],
+  "search": [
+   "Jippushin Lined steel saws",
+   "dowsing rods capture network Hunadaiku memoir of an adventurer's adventurer (R10, Busuto?)",
+   "My Sato (R14, 1 sniper)"
+  ],
+  "enemies": [
+   "Tipton gang Lv52",
+   "Tipton Lv58"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Eastern",
+  "name": "Pohang West",
+  "page": "Pohang West",
+  "reach": "Pohang ??",
+  "at": null,
+  "landmarks": [
+   "Rock slant"
+  ],
+  "collection": [
+   "Iron ore plant white flower"
+  ],
+  "procurement": [
+   "Tamanegininjinniwatori soy rice grass"
+  ],
+  "search": [
+   "Experienced fishermen fishing iron ax Chimachogori ? quadrant (+1 textile trade)",
+   "Bajichogori (geography +1)",
+   "Written memoir of teaching surgical operations Mokkua travelers sail"
+  ],
+  "enemies": [
+   "Marauder Lv46",
+   "Lv48 robbing team",
+   "Wataru Amane pirate Lv52",
+   "(Bow Master)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "Southeastern China coast",
+  "page": "Southeastern China coast",
+  "reach": "(5524,3687)",
+  "at": [
+   5524,
+   3687
+  ],
+  "landmarks": [
+   "Huge dead tree"
+  ],
+  "collection": [
+   "Grass",
+   "flowers asbestos graphite lacquer linen"
+  ],
+  "procurement": [
+   "Grass",
+   "stone fruit red beans barley"
+  ],
+  "search": [
+   "Thurs sandalwood fan spear simple telescope"
+  ],
+  "enemies": [
+   "Lv41 team illegally cutting down trees",
+   "Lv49 bounty",
+   "(Collapse Pirates)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "Yellow River downstream",
+  "page": "Yellow River downstream",
+  "reach": "(5242,3288)",
+  "at": [
+   5242,
+   3288
+  ],
+  "landmarks": [],
+  "collection": [
+   "Iron ore",
+   "cotton grass vegetable oil"
+  ],
+  "procurement": [
+   "Onion rice wheat plant fruit"
+  ],
+  "search": [
+   "Lined steel net Hu clothes caught teaching art book memoir of sails for the investigation operate monocle Traveler (swordsmanship +1 · R12)",
+   "Mon sword Weir (35 applications sword attack +1 · R9)"
+  ],
+  "enemies": [
+   "Merchant trafficking Lv45",
+   "Lv49 bounty",
+   "Lv52 bandits"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "Loess plateau",
+  "page": "Loess plateau",
+  "reach": "Yellow River downstream outback",
+  "at": null,
+  "landmarks": [
+   "Table rock rock giant dead tree upside down"
+  ],
+  "collection": [
+   "Iron ore",
+   "cotton grass vegetable oil"
+  ],
+  "procurement": [
+   "Onion rice wheat plant fruit"
+  ],
+  "search": [
+   "Mon dam sword monocle caught for research Lined steel net written memoir of teaching surgical operation travelers sail (35 applications sword attack +1)",
+   "?? ? Mei (Headgears, no boost, R11)"
+  ],
+  "enemies": [
+   "Lv49 bounty",
+   "Burrell family Lv55",
+   "Lv59 Barrel"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "Shanxi tripod",
+  "page": "Shanxi tripod",
+  "reach": "Taishan ?? cloud",
+  "at": null,
+  "landmarks": [
+   "Diagonally layered rock rock rock Ipponsugi table"
+  ],
+  "collection": [
+   "Graphite iron ore plant oil stone"
+  ],
+  "procurement": [
+   "Wheat",
+   "soybeans swine stone tree fruit"
+  ],
+  "search": [
+   "Iron and Steel Lined capture network telescope axes quadrant spear hunter shoes"
+  ],
+  "enemies": [
+   "Merchant trafficking Lv45",
+   "Lv49 bounty",
+   "Wataru Amane pirate Lv56"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "Nishi Minami Chongqing",
+  "page": "Nishi Minami Chongqing",
+  "reach": "Chongqing ??",
+  "at": null,
+  "landmarks": [
+   "Diagonal rock rock rock the table upside down"
+  ],
+  "collection": [
+   "Cotton grass plant oil lacquer Kyounin"
+  ],
+  "procurement": [
+   "Pig red beans rice onion grass"
+  ],
+  "search": [
+   "Hu spear hunters clothing iron ax steel wire net memoir of an adventurer trapped into quadrant grass (sword +1)"
+  ],
+  "enemies": [
+   "Lv41 who illegally cutting down trees",
+   "Lv52 bandits",
+   "(Spoiler)",
+   "(Pirates rob)"
+  ]
+ },
+ {
+  "region": "East Asia",
+  "area": "East Asia and Western",
+  "name": "East Mount Emei",
+  "page": "East Mount Emei",
+  "reach": "?? back Chongqing",
+  "at": null,
+  "landmarks": [
+   "Pixy rock"
+  ],
+  "collection": [
+   "Cotton grass plant oil lacquer Kyounin"
+  ],
+  "procurement": [
+   "Pig red beans rice onion grass"
+  ],
+  "search": [
+   "? robe caught spear hunter net iron ax Lined steel plant quadrant (livestock trade +1)"
+  ],
+  "enemies": [
+   "Lv52 bandits",
+   "Muir gang Lv56",
+   "Muir Lv59"
+  ]
+ }
+]
