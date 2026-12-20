@@ -16,7 +16,7 @@ def keep(entries):
 a = Analysis(["app.py"],
              datas=[(name, ".") for name in ("map.png", "BlueBlackMap.png", "nums.bmp", "icon.ico",
                                              "UWOCompass.ini", "LICENSE")] + [("data/" + name, "data") for name in ("land.json", "quests.db", "aides.json")],
-             excludes=["PIL._avif", "PIL.AvifImagePlugin", "PySide6.QtNetwork", "ssl", "_ssl", "_hashlib"])
+             excludes=["PIL._avif", "PIL.AvifImagePlugin", "PySide6.QtNetwork"])
 a.binaries, a.datas = keep(a.binaries), keep(a.datas)
 pyz = PYZ(a.pure)
 options = dict(name="UWOCompass", console=False, icon="icon.ico")

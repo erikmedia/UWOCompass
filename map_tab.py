@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QImage, QKeySequence, QPainter, QPen, QPolygonF, QShortcut
-from PySide6.QtWidgets import (QDialog, QLabel, QPushButton, QSizePolicy, QVBoxLayout,
+from PySide6.QtWidgets import (QApplication, QDialog, QLabel, QPushButton, QSizePolicy, QVBoxLayout,
                                QWidget)
 
 from capture import CaptureError, GameWindow
@@ -36,7 +36,7 @@ def load_config(path):
     cfg = configparser.ConfigParser()
     cfg.read_dict({
         "Map": {"file": "map.png"},
-        "Hotkeys": {"recenter": "r", "clear_track": "c", "relock": "l"},
+        "Hotkeys": {"recenter": "r", "clear_track": "c", "relock": "l", "follow": "f"},
         "Display": {"show_coords": "true", "show_status": "false", "debug_capture": "false"},
         "Behaviour": {"auto_center_first": "true", "poll_interval": "1.0",
                       "track_max_points": "2000", "ocr_noise_threshold": "0.35",
@@ -62,6 +62,8 @@ class MapView(QWidget):
         self.pin = None  # (label, x, y)
         self.facing = None  # degrees clockwise from north, from the compass
         self._pending_center = None
+        self.show_trail = True
+        self.follow = self.paused = False  # keep the ship centred; paused after looking elsewhere
         self._cache = (None, None)  # (key, QImage) of the rendered background
         self._drag = None
         self.setMinimumSize(100, 100)
@@ -81,6 +83,7 @@ class MapView(QWidget):
         self.image = image
         self.view.map_w, self.view.map_h = image.size
         self._cache = (None, None)
+        self.keep_ship_centred()  # the offsets were in the old picture's pixels
         self.update()
 
     def center_on(self, lon, lat):
@@ -93,10 +96,15 @@ class MapView(QWidget):
         self.clear_pin.adjustSize()
         self.clear_pin.move(self.width() - self.clear_pin.width() - 8, 8)
         self.view.view_w, self.view.view_h = max(1, self.width()), max(1, self.height())
+        self.keep_ship_centred()
+
+    def keep_ship_centred(self):
+        if self.follow and not self.paused and self.course.pos:
+            self.center_on(*self.course.pos)
 
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
-            self._drag = event.position()
+            self._drag = self._press = event.position()
 
     def mouseReleaseEvent(self, event):
         self._drag = None
@@ -106,6 +114,8 @@ class MapView(QWidget):
         if self._drag is None:
             return
         pos = event.position()
+        if (pos - self._press).manhattanLength() >= QApplication.startDragDistance():
+            self.paused = True  # not for the jitter of a click
         self.view.pan(pos.x() - self._drag.x(), pos.y() - self._drag.y())
         self._drag = pos
         self.update()
@@ -115,6 +125,7 @@ class MapView(QWidget):
         if delta:
             pos = event.position()
             self.view.zoom_at(pos.x(), pos.y(), delta > 0)
+            self.keep_ship_centred()
             self.update()
 
     def _background(self):
@@ -152,7 +163,8 @@ class MapView(QWidget):
         painter.fillRect(self.rect(), BACKGROUND)
         painter.drawImage(0, 0, self._background())
         painter.setRenderHint(QPainter.Antialiasing)
-        self._draw_track(painter)
+        if self.show_trail:
+            self._draw_track(painter)
         self._draw_vector(painter)
         self._draw_facing(painter)
         if self.course.pos:
@@ -296,7 +308,7 @@ class MapTab(QWidget):
 
         self._build_ui(cfg.getboolean("Display", "show_coords"))
         for action, slot in (("recenter", self.recenter), ("clear_track", self.clear_track),
-                             ("relock", self.relock)):
+                             ("relock", self.relock), ("follow", self.toggle_follow)):
             key = cfg.get("Hotkeys", action).lower()
             shortcut = QShortcut(QKeySequence(TK_KEYS.get(key, key)), self)
             shortcut.setContext(Qt.WindowShortcut)  # only fires while this tab is shown
@@ -314,9 +326,9 @@ class MapTab(QWidget):
         if problem:
             self.set_status(problem, True)
             return
-        self.set_status("Running — {}  |  [{}] re-center  [{}] clear track  [{}] re-lock".format(
+        self.set_status("Running — {}  |  [{}] re-center  [{}] clear track  [{}] re-lock  [{}] follow ship".format(
             self.map_file, *(cfg.get("Hotkeys", a).upper()
-                        for a in ("recenter", "clear_track", "relock"))))
+                        for a in ("recenter", "clear_track", "relock", "follow"))))
         self._thread = threading.Thread(target=self._poll_loop, daemon=True)
         self._thread.start()
         QTimer.singleShot(100, self._auto_lock)
@@ -326,6 +338,9 @@ class MapTab(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
         self.map = MapView(self.course)
+        state = self._load_state()
+        self.map.show_trail = state.get("trail") is not False
+        self.map.follow = state.get("follow") is True
         self.setFocusProxy(self.map)
         layout.addWidget(self.map, 1)
 
@@ -493,6 +508,7 @@ class MapTab(QWidget):
     def set_pin(self, label, x, y):
         """Draw a labelled marker at game coords and centre on it."""
         self.map.pin = (label, x, y)
+        self.map.paused = True  # following would jump straight back to the ship
         self._first_fix = False  # don't let the first position fix jump away from the pin
         self.map.center_on(x, y)
 
@@ -539,7 +555,27 @@ class MapTab(QWidget):
 
     # ── Actions ──
 
+    def wants_update_check(self):
+        return self._load_state().get("check_updates") is not False
+
+    def set_update_check(self, on):
+        self._save_state(check_updates=on)
+
+    def set_trail(self, on):
+        self.map.show_trail = on
+        self.map.update()
+        self._save_state(trail=on)
+
+    def set_follow(self, on):
+        self.map.follow, self.map.paused = on, False
+        self.map.keep_ship_centred()
+        self._save_state(follow=on)
+
+    def toggle_follow(self):
+        self.set_follow(self.map.paused or not self.map.follow)  # paused: f resumes, as r does
+
     def recenter(self):
+        self.map.paused = False
         if self.course.pos:
             self.map.center_on(*self.course.pos)
 
@@ -646,6 +682,7 @@ class MapTab(QWidget):
         if self._first_fix and self.auto_center:
             self.map.center_on(lon, lat)
             self._first_fix = False
+        self.map.keep_ship_centred()
         self.map.update()
 
     def reset_distance(self):

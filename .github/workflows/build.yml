@@ -44,6 +44,17 @@ jobs:
           exit $p.ExitCode
       - if: runner.os == 'Linux'
         run: ./dist/UWOCompass-x86_64.AppImage --selftest
+      - if: runner.os == 'Windows'
+        name: The packed app can check for updates
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $p = Start-Process dist/UWOCompass.exe -ArgumentList '--selftest-online' -Wait -PassThru
+          exit $p.ExitCode
+      - if: runner.os == 'Linux'
+        name: The packed app can check for updates
+        timeout-minutes: 3
+        run: ./dist/UWOCompass-x86_64.AppImage --selftest-online
       - uses: actions/upload-artifact@v4
         with:
           name: UWOCompass-${{ runner.os }}

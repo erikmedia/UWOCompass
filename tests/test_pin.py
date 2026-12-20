@@ -10,6 +10,8 @@ from PIL import Image
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from PySide6.QtCore import QPoint, Qt  # noqa: E402
+from PySide6.QtTest import QTest  # noqa: E402
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 import map_tab  # noqa: E402
@@ -121,6 +123,49 @@ class NarrowWindowTest(unittest.TestCase):
             land.table.selectRow(row)
             app.processEvents()
             self.assertLessEqual(land.minimumSizeHint().height(), 470, land.points[row]["name"])
+
+class FollowTest(unittest.TestCase):
+    def test_follow_pauses_for_drag_and_pin_and_settings_are_kept(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            tab.resize(800, 500)
+            tab.show()
+            app.processEvents()
+            view = tab.map
+
+            def off_centre():
+                x, y = view.view.to_view(*tab.course.pos)
+                return abs(x - view.width() / 2) + abs(y - view.height() / 2)
+
+            view.view.zoom_at(0, 0, True)
+            view.view.zoom_at(0, 0, True)
+            tab.on_fix(8000, 4000, 1.0, 1.0)
+            settings = SettingsTab(tab, "9.9", "a/b")
+            settings.follow.click()
+            tab.on_fix(8600, 4200, 1.0, 2.0)
+            self.assertLess(off_centre(), 4)
+            QTest.mousePress(view, Qt.LeftButton, pos=QPoint(100, 100))
+            QTest.mouseMove(view, QPoint(101, 100))
+            self.assertFalse(view.paused)  # a click that shakes is not a drag
+            QTest.mouseMove(view, QPoint(200, 100))
+            QTest.mouseRelease(view, Qt.LeftButton, pos=QPoint(200, 100))
+            self.assertTrue(view.paused)
+            tab.recenter()
+            view.set_image(Image.new("RGB", (6000, 3000)))  # another map, no new fix
+            self.assertLess(off_centre(), 4)
+            tab.set_pin("Lisbon", 100, 4000)
+            tab.on_fix(8700, 4200, 1.0, 3.0)
+            self.assertGreater(off_centre(), 50)
+            tab.recenter()
+            self.assertLess(off_centre(), 4)
+            view.paused = True
+            tab.toggle_follow()
+            self.assertEqual((view.follow, view.paused), (True, False))
+            settings.trail.click()
+            again = map_tab.MapTab(folder)
+            self.addCleanup(again.shutdown)
+            self.assertEqual((again.map.follow, again.map.show_trail), (True, False))
 
 if __name__ == "__main__":
     unittest.main()

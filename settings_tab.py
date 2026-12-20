@@ -1,6 +1,6 @@
 """Settings tab: which map to show, your own maps, the distance counter and About."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QComboBox, QFileDialog, QGroupBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QGroupBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
                                QVBoxLayout, QWidget)
 
 MAP_HELP = ("A new map must show the whole world with the same edges as the built-in ones, and be twice as "
@@ -24,7 +24,7 @@ def _wrapped(text):
 
 
 class SettingsTab(QScrollArea):
-    def __init__(self, map_tab, version, repo):
+    def __init__(self, map_tab, version, repo, updater=None):
         super().__init__()
         self.map = map_tab
         page = QWidget()
@@ -52,6 +52,21 @@ class SettingsTab(QScrollArea):
         box.addWidget(_wrapped(MAP_HELP))
         column.addWidget(maps)
 
+        ship = QGroupBox("Ship")
+        box = QVBoxLayout(ship)
+        self.follow = QCheckBox("Follow ship")
+        self.follow.clicked.connect(self.map.set_follow)
+        box.addWidget(self.follow)
+        box.addWidget(_wrapped("Keeps your ship in the middle of the map (hotkey f). Dragging the map or "
+                               "showing a pin pauses it; press r or f to resume."))
+        self.trail = QCheckBox("Show travel trail")
+        self.trail.clicked.connect(self.map.set_trail)
+        box.addWidget(self.trail)
+        clear = QPushButton("Clear trail")
+        clear.clicked.connect(self.map.clear_track)
+        box.addWidget(clear, 0, Qt.AlignLeft)
+        column.addWidget(ship)
+
         distance = QGroupBox("Distance sailed")
         row = QHBoxLayout(distance)
         reset = QPushButton("Reset distance")
@@ -59,6 +74,21 @@ class SettingsTab(QScrollArea):
         row.addWidget(reset)
         row.addStretch()
         column.addWidget(distance)
+
+        updates = QGroupBox("Updates")
+        box = QVBoxLayout(updates)
+        self.auto_check = QCheckBox("Check for updates when the app opens")
+        self.auto_check.clicked.connect(self.map.set_update_check)
+        box.addWidget(self.auto_check)
+        check = QPushButton("Check for updates")
+        box.addWidget(check, 0, Qt.AlignLeft)
+        self.update_message = _wrapped("")
+        self.update_message.setTextFormat(Qt.PlainText)
+        box.addWidget(self.update_message)
+        if updater:
+            check.clicked.connect(lambda: updater.check())
+            updater.status.connect(self.update_message.setText)
+        column.addWidget(updates)
 
         about = QGroupBox("About")
         box = QVBoxLayout(about)
@@ -78,6 +108,9 @@ class SettingsTab(QScrollArea):
         self.refresh()  # pick up files put in the maps folder by hand
 
     def refresh(self):
+        self.auto_check.setChecked(self.map.wants_update_check())
+        self.follow.setChecked(self.map.map.follow)
+        self.trail.setChecked(self.map.map.show_trail)
         self.maps.clear()
         for key, label in self.map.map_choices():
             self.maps.addItem(label, key)

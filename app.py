@@ -10,8 +10,9 @@ from map_tab import MapTab
 from paths import APP_DIR, find, restore_library_path
 from quest_tab import QuestTab
 from settings_tab import SettingsTab
+from updater import Updater, clean_up, latest, target
 
-VERSION = "1.0.2"
+VERSION = "1.1.0"
 REPO = "erikmedia/UWOCompass"
 
 
@@ -36,7 +37,8 @@ class MainWindow(QMainWindow):
         land.pinRequested.connect(self.show_pin)
         self.quests.routeRequested.connect(self.show_route)
         self.map.landRequested.connect(lambda name: (self.tabs.setCurrentWidget(land), land.select_point(name)))
-        self.tabs.addTab(SettingsTab(self.map, VERSION, REPO), "Settings")
+        self.updater = Updater(self, VERSION, REPO)
+        self.tabs.addTab(SettingsTab(self.map, VERSION, REPO, self.updater), "Settings")
         self.setCentralWidget(self.tabs)
         self.resize(1100, 700)
 
@@ -56,6 +58,13 @@ class MainWindow(QMainWindow):
 if __name__ == "__main__":
     restore_library_path()
     app = QApplication(sys.argv)
+    if "--selftest-online" in sys.argv:  # build check: the packed app can reach the releases securely
+        try:
+            latest(REPO)
+        except Exception as e:  # an uncaught error in the windowed exe waits on a dialog
+            print(e, file=sys.stderr)
+            sys.exit(1)
+        sys.exit(0)
     window = MainWindow()
     if "--selftest" in sys.argv:  # build check: packed images load; on Windows, pywin32 is packed
         loaded = (window.tabs.widget(2).points and hasattr(window.quests, "places")
@@ -65,4 +74,8 @@ if __name__ == "__main__":
         window.close()
         sys.exit(0 if ok else 1)
     window.show()
+    if target():  # a packaged app, not source
+        clean_up(target())
+    if window.map.wants_update_check():
+        window.updater.check(asked=False)
     sys.exit(app.exec())

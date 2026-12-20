@@ -42,6 +42,13 @@ Default Hotkeys (Map tab):
 r = Re-centre View
 c = Clear Track History
 l = Lock to new game instance
+f = Follow ship on or off
+
+"Follow ship" keeps your ship in the middle of the map; dragging the map or showing a pin pauses it until you press r or f. "Show travel trail" hides or shows the blue line of where you have been. Both are in Settings.
+
+## Updates
+
+When the app opens it asks GitHub whether there is a newer release (GitHub sees your internet address; nothing about you or your game is sent). Nothing is downloaded until you press "Update now"; the download is checked against the release before it replaces the app. Turn the check off in Settings.
 
 ## Running
 
