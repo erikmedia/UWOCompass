@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from PySide6.QtCore import QPoint, Qt  # noqa: E402
 from PySide6.QtTest import QTest  # noqa: E402
+from PySide6.QtGui import QColor  # noqa: E402
 from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
 
 import map_tab  # noqa: E402
@@ -166,6 +167,26 @@ class FollowTest(unittest.TestCase):
             again = map_tab.MapTab(folder)
             self.addCleanup(again.shutdown)
             self.assertEqual((again.map.follow, again.map.show_trail), (True, False))
+
+class LineColourTest(unittest.TestCase):
+    def test_colours_are_chosen_remembered_and_reset(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            settings = SettingsTab(tab, "9.9", "a/b")
+            with mock.patch("settings_tab.QColorDialog.getColor", return_value=QColor("#00ff00")):
+                settings.color_buttons["view"].click()
+            with mock.patch("settings_tab.QColorDialog.getColor", return_value=QColor()):  # cancelled
+                settings.color_buttons["heading"].click()
+            again = map_tab.MapTab(folder)
+            self.addCleanup(again.shutdown)
+            self.assertEqual(again.map.line_colors, {"heading": "#ffff00", "view": "#00ff00"})
+            again.reset_line_colors()
+            self.assertEqual(again.map.line_colors, map_tab.LINE_COLORS)
+            Path(folder, "UWOCompass.state").write_text('{"view_color": "nonsense"}')
+            broken = map_tab.MapTab(folder)
+            self.addCleanup(broken.shutdown)
+            self.assertEqual(broken.map.line_colors, map_tab.LINE_COLORS)
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@ from quest_tab import QuestTab
 from settings_tab import SettingsTab
 from updater import Updater, clean_up, latest, target
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 REPO = "erikmedia/UWOCompass"
 
 

@@ -44,6 +44,8 @@ c = Clear Track History
 l = Lock to new game instance
 f = Follow ship on or off
 
+The colours of the yellow direction line and the pink view line can be changed in Settings.
+
 "Follow ship" keeps your ship in the middle of the map; dragging the map or showing a pin pauses it until you press r or f. "Show travel trail" hides or shows the blue line of where you have been. Both are in Settings.
 
 ## Updates

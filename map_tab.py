@@ -24,6 +24,7 @@ DOT_RADIUS = 5
 WRAP_JUMP_FRAC = 0.4
 BACKGROUND = QColor("#0a0a1a")
 DARK_MAP = "BlueBlackMap.png"
+LINE_COLORS = {"heading": "#ffff00", "view": "#ff66ff"}  # travel direction, camera view
 MAP_TYPES = (".png", ".jpg", ".jpeg", ".bmp", ".webp")
 MAX_MAP_WIDTH = 8192  # bigger pictures make the app slow and hungry for memory
 
@@ -63,6 +64,7 @@ class MapView(QWidget):
         self.facing = None  # degrees clockwise from north, from the compass
         self._pending_center = None
         self.show_trail = True
+        self.line_colors = dict(LINE_COLORS)
         self.follow = self.paused = False  # keep the ship centred; paused after looking elsewhere
         self._cache = (None, None)  # (key, QImage) of the rendered background
         self._drag = None
@@ -188,19 +190,19 @@ class MapView(QWidget):
             return
         (x0, y0), (x1, y1) = ray
         tip = QPointF(x1, y1)
-        painter.setPen(QPen(QColor("#ffff00"), 1))
+        painter.setPen(QPen(QColor(self.line_colors["heading"]), 1))
         painter.drawLine(QPointF(x0, y0), tip)
         length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
         if length:  # arrowhead, same shape as Tk's (8, 10, 3)
             ux, uy = (x1 - x0) / length, (y1 - y0) / length
             back = QPointF(x1 - 10 * ux, y1 - 10 * uy)
             side = QPointF(-uy * 3.5, ux * 3.5)
-            painter.setBrush(QColor("#ffff00"))
+            painter.setBrush(QColor(self.line_colors["heading"]))
             painter.drawPolygon(QPolygonF(
                 [tip, back + side, QPointF(x1 - 8 * ux, y1 - 8 * uy), back - side]))
 
     def _draw_facing(self, painter):
-        """Dashed ray to the edge of the view: where the game camera looks (yellow is travel)."""
+        """Dashed ray to the edge of the view: where the game camera looks (the solid line is travel)."""
         if self.facing is None or not self.course.pos:
             return
         angle = math.radians(self.facing)
@@ -209,7 +211,7 @@ class MapView(QWidget):
         if not ray:
             return
         start, end = QPointF(*ray[0]), QPointF(*ray[1])
-        for colour, width, style in (("#000000", 5, Qt.SolidLine), ("#ff66ff", 3, Qt.DashLine)):
+        for colour, width, style in (("#000000", 5, Qt.SolidLine), (self.line_colors["view"], 3, Qt.DashLine)):
             painter.setPen(QPen(QColor(colour), width, style))
             painter.drawLine(start, end)
         # the label stays 60 px from the ship, however long the ray is
@@ -341,6 +343,10 @@ class MapTab(QWidget):
         state = self._load_state()
         self.map.show_trail = state.get("trail") is not False
         self.map.follow = state.get("follow") is True
+        for line in LINE_COLORS:
+            saved = state.get(line + "_color")
+            if isinstance(saved, str) and QColor.isValidColorName(saved):
+                self.map.line_colors[line] = saved
         self.setFocusProxy(self.map)
         layout.addWidget(self.map, 1)
 
@@ -560,6 +566,16 @@ class MapTab(QWidget):
 
     def set_update_check(self, on):
         self._save_state(check_updates=on)
+
+    def set_line_color(self, line, color):
+        """line: a key of LINE_COLORS; color: "#rrggbb"."""
+        self.map.line_colors[line] = color
+        self.map.update()
+        self._save_state(**{line + "_color": color})
+
+    def reset_line_colors(self):
+        for line, color in LINE_COLORS.items():
+            self.set_line_color(line, color)
 
     def set_trail(self, on):
         self.map.show_trail = on

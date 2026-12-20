@@ -1,7 +1,10 @@
 """Settings tab: which map to show, your own maps, the distance counter and About."""
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QFileDialog, QGroupBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
+from PySide6.QtGui import QColor, QIcon, QPixmap
+from PySide6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QFileDialog, QGroupBox, QHBoxLayout, QLabel, QMessageBox, QPushButton, QScrollArea,
                                QVBoxLayout, QWidget)
+
+from flow import FlowLayout
 
 MAP_HELP = ("A new map must show the whole world with the same edges as the built-in ones, and be twice as "
             "wide as it is tall (4096 × 2048 matches). Otherwise your ship and pins land in the wrong places. "
@@ -67,6 +70,20 @@ class SettingsTab(QScrollArea):
         box.addWidget(clear, 0, Qt.AlignLeft)
         column.addWidget(ship)
 
+        lines = QGroupBox("Line colours")
+        row = FlowLayout()
+        lines.setLayout(row)
+        self.color_buttons = {}
+        for line, text in (("heading", "Direction line…"), ("view", "View line…")):
+            button = QPushButton(text)
+            button.clicked.connect(lambda _=False, line=line: self.choose_color(line))
+            row.addWidget(button)
+            self.color_buttons[line] = button
+        reset_colors = QPushButton("Reset colours")
+        reset_colors.clicked.connect(lambda: (self.map.reset_line_colors(), self.refresh()))
+        row.addWidget(reset_colors)
+        column.addWidget(lines)
+
         distance = QGroupBox("Distance sailed")
         row = QHBoxLayout(distance)
         reset = QPushButton("Reset distance")
@@ -107,7 +124,17 @@ class SettingsTab(QScrollArea):
         super().showEvent(event)
         self.refresh()  # pick up files put in the maps folder by hand
 
+    def choose_color(self, line):
+        color = QColorDialog.getColor(QColor(self.map.map.line_colors[line]), self, "Line colour")
+        if color.isValid():  # invalid: cancelled
+            self.map.set_line_color(line, color.name())
+            self.refresh()
+
     def refresh(self):
+        for line, button in self.color_buttons.items():
+            swatch = QPixmap(16, 16)
+            swatch.fill(QColor(self.map.map.line_colors[line]))
+            button.setIcon(QIcon(swatch))
         self.auto_check.setChecked(self.map.wants_update_check())
         self.follow.setChecked(self.map.map.follow)
         self.trail.setChecked(self.map.map.show_trail)
