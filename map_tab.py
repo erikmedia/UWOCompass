@@ -12,11 +12,11 @@ from pathlib import Path
 from PIL import Image
 from PySide6.QtCore import QEvent, QPointF, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QImage, QKeySequence, QPainter, QPen, QPolygonF, QShortcut
-from PySide6.QtWidgets import (QApplication, QDialog, QLabel, QPushButton, QSizePolicy, QVBoxLayout,
+from PySide6.QtWidgets import (QApplication, QDialog, QLabel, QMenu, QPushButton, QSizePolicy, QVBoxLayout,
                                QWidget)
 
 from capture import CaptureError, GameWindow
-from core import Course, DigitOCR, Odometer, SpeedMeter, Viewport, heading_ray, view_heading
+from core import MAP_COORD_H, MAP_COORD_W, Course, DigitOCR, Odometer, SpeedMeter, Viewport, heading_ray, view_heading
 from flow import FlowLayout
 from paths import APP_DIR, find
 
@@ -25,6 +25,7 @@ WRAP_JUMP_FRAC = 0.4
 BACKGROUND = QColor("#0a0a1a")
 DARK_MAP = "BlueBlackMap.png"
 LINE_COLORS = {"heading": "#ffff00", "view": "#ff66ff"}  # travel direction, camera view
+MAX_MARKERS = 200
 MAP_TYPES = (".png", ".jpg", ".jpeg", ".bmp", ".webp")
 MAX_MAP_WIDTH = 8192  # bigger pictures make the app slow and hungry for memory
 
@@ -48,7 +49,9 @@ def load_config(path):
 
 
 class MapView(QWidget):
-    """World map: wraps horizontally, drag to pan, wheel to zoom."""
+    """World map: wraps horizontally, drag to pan, wheel to zoom, right-click for markers."""
+
+    markersChanged = Signal()
 
     def __init__(self, course):
         super().__init__()
@@ -64,6 +67,7 @@ class MapView(QWidget):
         self.facing = None  # degrees clockwise from north, from the compass
         self._pending_center = None
         self.show_trail = True
+        self.markers = []  # your own [(lon, lat)]
         self.line_colors = dict(LINE_COLORS)
         self.follow = self.paused = False  # keep the ship centred; paused after looking elsewhere
         self._cache = (None, None)  # (key, QImage) of the rendered background
@@ -103,6 +107,44 @@ class MapView(QWidget):
     def keep_ship_centred(self):
         if self.follow and not self.paused and self.course.pos:
             self.center_on(*self.course.pos)
+
+    def marker_at(self, x, y):
+        """Index of the marker whose head is under view pixel (x, y), or None."""
+        for index, (lon, lat) in reversed(list(enumerate(self.markers))):
+            mx, my = self.view.to_view(lon, lat)
+            if (mx - x) ** 2 + (my - 9 - y) ** 2 <= 16 ** 2:
+                return index
+        return None
+
+    def add_marker(self, lon, lat):
+        if len(self.markers) < MAX_MARKERS and (lon, lat) not in self.markers:
+            self.markers.append((lon, lat))
+            self.markersChanged.emit()
+            self.update()
+
+    def remove_marker(self, index):
+        del self.markers[index]
+        self.markersChanged.emit()
+        self.update()
+
+    def clear_markers(self):
+        self.markers.clear()
+        self.markersChanged.emit()
+        self.update()
+
+    def contextMenuEvent(self, event):
+        x, y = event.pos().x(), event.pos().y()
+        lon, lat = self.view.from_view(x, y)
+        near = self.marker_at(x, y)
+        menu = QMenu(self)
+        menu.addAction("Lon {}, Lat {}".format(lon, lat)).setEnabled(False)
+        menu.addSeparator()
+        menu.addAction("Add marker here", lambda: self.add_marker(lon, lat))
+        menu.addAction("Copy coordinates", lambda: QApplication.clipboard().setText("{}, {}".format(lon, lat)))
+        if near is not None:
+            menu.addAction("Remove this marker", lambda: self.remove_marker(near))
+        menu.addAction("Clear all markers", self.clear_markers).setEnabled(bool(self.markers))
+        menu.exec(event.globalPos())
 
     def mousePressEvent(self, event):
         if event.button() == Qt.LeftButton:
@@ -176,6 +218,8 @@ class MapView(QWidget):
                                 DOT_RADIUS, DOT_RADIUS)
         if self.pin:
             self._draw_pin(painter)
+        for lon, lat in self.markers:
+            self._draw_marker(painter, lon, lat)
 
     def _draw_track(self, painter):
         points = [self.view.to_view(*p) for p in self.course.track]
@@ -223,6 +267,21 @@ class MapView(QWidget):
         box = QRectF(x - 8 - width if east < 0 else x + 8, y - 8, width, metrics.height() + 2)
         painter.setPen(Qt.NoPen)
         painter.setBrush(QColor(10, 22, 40, 220))
+        painter.drawRoundedRect(box, 3, 3)
+        painter.setPen(QColor("#ffffff"))
+        painter.drawText(box, Qt.AlignCenter, text)
+
+    def _draw_marker(self, painter, lon, lat):
+        x, y = self.view.to_view(lon, lat)
+        painter.setPen(QPen(QColor("#ffffff"), 2))
+        painter.drawLine(QPointF(x, y), QPointF(x, y - 12))
+        painter.setBrush(QColor("#33ddff"))
+        painter.drawEllipse(QPointF(x, y - 15), 5, 5)
+        text = "{}, {}".format(lon, lat)
+        metrics = painter.fontMetrics()
+        box = QRectF(x + 9, y - 25, metrics.horizontalAdvance(text) + 8, metrics.height() + 2)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(10, 22, 40, 200))
         painter.drawRoundedRect(box, 3, 3)
         painter.setPen(QColor("#ffffff"))
         painter.drawText(box, Qt.AlignCenter, text)
@@ -343,6 +402,9 @@ class MapTab(QWidget):
         state = self._load_state()
         self.map.show_trail = state.get("trail") is not False
         self.map.follow = state.get("follow") is True
+        self.map.markers = self._saved_markers(state)
+        self.map.markersChanged.connect(
+            lambda: self._save_state(markers=[list(m) for m in self.map.markers]))
         for line in LINE_COLORS:
             saved = state.get(line + "_color")
             if isinstance(saved, str) and QColor.isValidColorName(saved):
@@ -430,6 +492,15 @@ class MapTab(QWidget):
         if self.is_added_map(key):
             return self.maps_dir / key
         return find(self.base_dir, DARK_MAP if key == "dark" else self.map_file)
+
+    @staticmethod
+    def _saved_markers(state):
+        found = []
+        for item in state.get("markers", []) if isinstance(state.get("markers"), list) else []:
+            if (isinstance(item, list) and len(item) == 2 and all(type(v) is int for v in item)
+                    and 0 <= item[0] <= MAP_COORD_W and 0 <= item[1] <= MAP_COORD_H):
+                found.append(tuple(item))
+        return found[:MAX_MARKERS]
 
     def _saved_map(self):
         state = self._load_state()

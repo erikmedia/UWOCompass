@@ -110,6 +110,20 @@ class MathTest(unittest.TestCase):
         self.assertIsNone(core.capture_region(1600, 200))
 
 
+class FromViewTest(unittest.TestCase):
+    def test_is_the_inverse_of_to_view(self):
+        view = core.Viewport(4096, 2048, 800, 500)
+        view.center_on(16000, 2300)
+        view.zoom_at(300, 200, True)
+        for lon, lat in ((16000, 2300), (200, 4000), (16300, 100)):
+            x, y = view.to_view(lon, lat)
+            got_lon, got_lat = view.from_view(x, y)
+            gap = abs(got_lon - lon)
+            self.assertLessEqual(min(gap, core.MAP_COORD_W - gap), 6)  # across the seam too
+            self.assertLessEqual(abs(got_lat - lat), 6)
+        self.assertEqual(view.from_view(0, -99999)[1], 0)  # off the top of the map
+
+
 class OdometerTest(unittest.TestCase):
     def test_counts_sailing_but_not_leaps_or_gaps(self):
         meter = core.Odometer()

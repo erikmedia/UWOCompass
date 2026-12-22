@@ -263,6 +263,13 @@ class Viewport:
         s = self.scale()
         return ((x - self.offset_x) % self.map_w) * s, (y - self.offset_y) * s
 
+    def from_view(self, x, y):
+        """Game (lon, lat) under view pixel (x, y), the inverse of to_view."""
+        s = self.scale()
+        lon = ((self.offset_x + x / s) % self.map_w) / self.map_w * MAP_COORD_W
+        lat = max(0.0, min(float(MAP_COORD_H), (self.offset_y + y / s) / self.map_h * MAP_COORD_H))
+        return round(lon), round(lat)
+
     def center_on(self, lon, lat):
         x, y = self.map_xy(lon, lat)
         s = self.scale()

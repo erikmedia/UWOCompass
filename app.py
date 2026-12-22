@@ -7,12 +7,13 @@ from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget
 from aides_tab import AidesTab
 from land_tab import LandTab
 from map_tab import MapTab
+from personal_tab import PersonalTab
 from paths import APP_DIR, find, restore_library_path
 from quest_tab import QuestTab
 from settings_tab import SettingsTab
 from updater import Updater, clean_up, latest, target
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 REPO = "erikmedia/UWOCompass"
 
 
@@ -22,7 +23,8 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("UWOCompass")
         self.setWindowIcon(QIcon(str(find(APP_DIR, "icon.ico"))))
         self.map = MapTab()
-        land = LandTab(find(APP_DIR, "data/land.json"), APP_DIR / "data" / "land_maps")
+        land = LandTab(find(APP_DIR, "data/land.json"), APP_DIR / "data" / "land_maps",
+                       str(APP_DIR / "landing_done.json"))
         self.quests = QuestTab(str(find(APP_DIR, "data/quests.db")), str(APP_DIR / "quests_done.json"), land.points)
         self.tabs = QTabWidget()
         self.tabs.addTab(self.map, "Map")
@@ -37,6 +39,7 @@ class MainWindow(QMainWindow):
         land.pinRequested.connect(self.show_pin)
         self.quests.routeRequested.connect(self.show_route)
         self.map.landRequested.connect(lambda name: (self.tabs.setCurrentWidget(land), land.select_point(name)))
+        self.tabs.addTab(PersonalTab(self.quests, land), "Personal")
         self.updater = Updater(self, VERSION, REPO)
         self.tabs.addTab(SettingsTab(self.map, VERSION, REPO, self.updater), "Settings")
         self.setCentralWidget(self.tabs)

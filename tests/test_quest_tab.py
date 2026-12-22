@@ -112,6 +112,14 @@ class QuestTabTest(unittest.TestCase):
         self.assertEqual(self.tab.model.rowCount(), 1)
         self.assertEqual(self.tab.model.index(0).data(), "Sequel")
 
+    def test_reward_search(self):
+        self.tab.conn.execute("UPDATE quests SET reward_en = 'Crystal 11' WHERE id = 2")
+        self.tab.reward_box.setText("crystal")
+        QTest.qWait(300)
+        self.assertEqual([r["id"] for r in self.tab.model.rows], [2])
+        self.tab.reward_box.clear()
+        self.tab.timer.stop()
+
     def test_detail_is_plain_text(self):
         self.tab.show_quest(3)
         self.assertEqual(self.tab.title_label.text(), "<img src=x>")

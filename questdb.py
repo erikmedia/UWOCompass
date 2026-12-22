@@ -8,13 +8,17 @@ def connect(path):
     return conn
 
 
-def search(conn, text="", offer=None, city=None, skill=None):
-    """Quests matching every given filter. text is a substring of a name or discovery."""
+def search(conn, text="", offer=None, city=None, skill=None, reward=""):
+    """Quests matching every given filter. text is a substring of a name or discovery; reward, of the reward."""
     where, args = [], []
     if text:
         where.append("(" + " OR ".join(
             "instr(lower(ifnull(%s,'')), lower(?))" % c for c in ("name_ja", "name_en", "discovery_ja", "discovery_en")) + ")")
         args += [text] * 4
+    if reward:
+        where.append("(" + " OR ".join(
+            "instr(lower(ifnull(%s,'')), lower(?))" % c for c in ("reward_ja", "reward_en")) + ")")
+        args += [reward] * 2
     if offer:
         where.append("offer = ?")
         args.append(offer)

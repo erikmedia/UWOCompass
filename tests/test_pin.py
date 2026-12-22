@@ -188,5 +188,33 @@ class LineColourTest(unittest.TestCase):
             self.addCleanup(broken.shutdown)
             self.assertEqual(broken.map.line_colors, map_tab.LINE_COLORS)
 
+class MarkerTest(unittest.TestCase):
+    def test_markers_are_added_found_removed_and_remembered(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tab = map_tab.MapTab(folder)
+            self.addCleanup(tab.shutdown)
+            tab.resize(800, 500)
+            tab.show()
+            app.processEvents()
+            view = tab.map
+            lon, lat = view.view.from_view(400, 250)
+            view.add_marker(lon, lat)
+            view.add_marker(lon, lat)  # the same spot twice is one marker
+            view.add_marker(100, 200)
+            self.assertEqual(view.markers, [(lon, lat), (100, 200)])
+            x, y = view.view.to_view(lon, lat)
+            self.assertEqual(view.marker_at(x, y - 15), 0)
+            self.assertIsNone(view.marker_at(x + 100, y + 100))
+            again = map_tab.MapTab(folder)
+            self.addCleanup(again.shutdown)
+            self.assertEqual(again.map.markers, [(lon, lat), (100, 200)])
+            view.remove_marker(0)
+            self.assertEqual(view.markers, [(100, 200)])
+            view.clear_markers()
+            self.assertEqual(map_tab.MapTab(folder).map.markers, [])
+            Path(folder, "UWOCompass.state").write_text('{"markers": [[1, 2], [99999, 1], "x", [1.5, 2]]}')
+            self.assertEqual(map_tab.MapTab(folder).map.markers, [(1, 2)])  # bad entries are dropped
+
+
 if __name__ == "__main__":
     unittest.main()

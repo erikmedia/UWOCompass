@@ -46,6 +46,7 @@ data/*
 UWOCompass.state
 quests_done.json*
 aide_tiers.json*
+landing_done.json*
 debug/
 production_plan.md
 maps/

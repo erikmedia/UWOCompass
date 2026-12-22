@@ -64,6 +64,28 @@ class LandTabTest(unittest.TestCase):
             self.assertEqual(tab.count.text(), "1 of 3")
             self.assertIsNone(tab.current)
 
+    def test_visited_ticks_are_remembered(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / "land.json").write_text(json.dumps(build_land.parse(TABLES)), encoding="utf-8")
+            state = folder / "landing_done.json"
+            tab = land_tab.LandTab(folder / "land.json", folder, str(state))
+            changes = []
+            tab.visitedChanged.connect(lambda: changes.append(1))
+            self.assertFalse(tab.visited_box.isEnabled())
+            tab.table.selectRow(0)
+            tab.visited_box.click()
+            self.assertEqual(tab.visited, {"South Britain Landing"})
+            self.assertTrue(tab.table.item(0, 0).text().startswith("✓"))
+            self.assertEqual(changes, [1])
+            again = land_tab.LandTab(folder / "land.json", folder, str(state))
+            self.assertEqual(again.visited, {"South Britain Landing"})
+            again.table.selectRow(0)
+            self.assertTrue(again.visited_box.isChecked())
+            state.write_text("not json")
+            self.assertEqual(land_tab.LandTab(folder / "land.json", folder, str(state)).visited, set())
+            self.assertTrue((folder / "landing_done.json.bad").exists())  # kept, not overwritten
+
     def test_missing_or_bad_data(self):
         with tempfile.TemporaryDirectory() as folder:
             bad = Path(folder) / "land.json"

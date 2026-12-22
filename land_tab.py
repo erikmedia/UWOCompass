@@ -1,11 +1,12 @@
 """Land tab: landing points from data/land.json, with your saved wiki map pictures."""
 import json
+import os
 from pathlib import Path
 from urllib.parse import quote
 
 from PySide6.QtCore import Qt, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QPixmap
-from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QPushButton,
                                QScrollArea, QVBoxLayout, QWidget)
 
 from aides_tab import make_table
@@ -71,9 +72,12 @@ class MapPicture(QLabel):
 
 class LandTab(QWidget):
     pinRequested = Signal(str, float, float)
+    visitedChanged = Signal()
 
-    def __init__(self, json_path, maps_dir):
+    def __init__(self, json_path, maps_dir, state_path=None):
         super().__init__()
+        self.state_path = state_path
+        self.visited = set()
         self.maps_dir = Path(maps_dir)
         self.current = None
         layout = QVBoxLayout(self)
@@ -93,6 +97,7 @@ class LandTab(QWidget):
             layout.addWidget(message)
             return
 
+        self.visited = self._load_visited()
         bar = FlowLayout()
         self.search = QLineEdit()
         self.search.setPlaceholderText("Search name, item, enemy, landmark")
@@ -110,7 +115,7 @@ class LandTab(QWidget):
         bar.addWidget(self.count)
         layout.addLayout(bar)
 
-        rows = [{"Landing point": p["name"], "Area": p["area"], "Go via": p["reach"]} for p in self.points]
+        rows = [{"Landing point": ("✓ " if p["name"] in self.visited else "") + p["name"], "Area": p["area"], "Go via": p["reach"]} for p in self.points]
         self.table = make_table(["Landing point", "Area", "Go via"], rows, "Landing points")
         self.table.itemSelectionChanged.connect(self.show_selected)
 
@@ -134,6 +139,9 @@ class LandTab(QWidget):
         scroll.setWidgetResizable(True)
         scroll.setWidget(info)
         column.addWidget(scroll, 1)
+        self.visited_box = QCheckBox("&Visited")
+        self.visited_box.clicked.connect(self.set_visited)
+        column.addWidget(self.visited_box)
         buttons = QHBoxLayout()
         self.pin_button = QPushButton("Show on map")
         self.pin_button.clicked.connect(self.pin)
@@ -159,6 +167,8 @@ class LandTab(QWidget):
         self.current = p = self.points[selected[0].row()] if selected else None
         self.pin_button.setEnabled(bool(p and p["at"]))
         self.wiki_button.setEnabled(bool(p))
+        self.visited_box.setEnabled(bool(p))
+        self.visited_box.setChecked(bool(p and p["name"] in self.visited))
         if not p:
             self.picture.show_file(None, HELP)
             self.detail.setText("")
@@ -169,6 +179,37 @@ class LandTab(QWidget):
         labels = ["Landmarks", "Collection", "Procurement", "Search", "Enemies"]
         lines += ["{}: {}".format(label, ", ".join(p[key])) for label, key in zip(labels, LISTS) if p[key]]
         self.detail.setText("\n".join(lines))
+
+    def _load_visited(self):
+        if not self.state_path:
+            return set()
+        try:
+            names = json.loads(Path(self.state_path).read_text(encoding="utf-8"))["visited"]
+            return {n for n in names if isinstance(n, str)}
+        except FileNotFoundError:
+            return set()
+        except (OSError, ValueError, KeyError, TypeError):
+            try:  # keep the unreadable file rather than overwrite it on the next tick
+                os.replace(self.state_path, str(self.state_path) + ".bad")
+            except OSError:
+                pass
+            return set()
+
+    def set_visited(self, on):
+        if not self.current:
+            return
+        name = self.current["name"]
+        (self.visited.add if on else self.visited.discard)(name)
+        row = self.points.index(self.current)
+        self.table.item(row, 0).setText(("✓ " if on else "") + name)
+        if self.state_path:
+            try:
+                part = str(self.state_path) + ".tmp"
+                Path(part).write_text(json.dumps({"visited": sorted(self.visited)}), encoding="utf-8")
+                os.replace(part, self.state_path)
+            except OSError as error:
+                self.count.setText("Could not save: %s" % error.strerror)
+        self.visitedChanged.emit()
 
     def select_point(self, name):
         for row, point in enumerate(self.points):

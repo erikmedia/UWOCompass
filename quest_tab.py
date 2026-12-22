@@ -16,7 +16,7 @@ import route
 
 HELP = """How to use Quests
 
-• Search by quest or discovery name (Ctrl+F), or filter by type, city and skill.
+• Search by quest or discovery name (Ctrl+F), by reward, or filter by type, city and skill.
 • Click a quest to see its details, quest chain, prerequisites and what it unlocks.
 • "Follow route on map" walks you through its steps: use Back and Next on the Map tab.
 • Double-click a route step to start from there. "Landing point" opens a stop's details,
@@ -78,6 +78,7 @@ class QuestTab(QWidget):
     pinRequested = Signal(str, float, float)
 
     routeRequested = Signal(str, list, int)  # quest name, stops, index to start at
+    doneChanged = Signal()
 
     def __init__(self, db_path, state_path, land=(), parent=None):
         super().__init__(parent)
@@ -110,6 +111,11 @@ class QuestTab(QWidget):
         self.search_box.setAccessibleName("Search quests")
         self.search_box.setClearButtonEnabled(True)
         column.addWidget(self.search_box)
+        self.reward_box = QLineEdit()
+        self.reward_box.setPlaceholderText("Search rewards (e.g. crystal)")
+        self.reward_box.setAccessibleName("Search rewards")
+        self.reward_box.setClearButtonEnabled(True)
+        column.addWidget(self.reward_box)
         self.type_box = self._combo(column, "All types", offers, "Filter by type")
         self.city_box = self._combo(column, "All cities", cities, "Filter by city")
         self.skill_box = self._combo(column, "All skills", skills, "Filter by skill")
@@ -190,6 +196,7 @@ class QuestTab(QWidget):
         self.timer.setInterval(200)
         self.timer.timeout.connect(self.refresh)
         self.search_box.textChanged.connect(lambda _: self.timer.start())
+        self.reward_box.textChanged.connect(lambda _: self.timer.start())
         for box in (self.type_box, self.city_box, self.skill_box):
             box.currentIndexChanged.connect(lambda _: self.refresh())
         self.results.selectionModel().currentChanged.connect(self._result_changed)
@@ -262,6 +269,7 @@ class QuestTab(QWidget):
             self.count_label.setText("Could not save done ticks: %s" % error.strerror)
         self.results.viewport().update()
         self._update_ticks()
+        self.doneChanged.emit()
 
     def _item_ticked(self, item):
         # The same mouse release may also report a click; that click must not open the quest.
@@ -274,7 +282,8 @@ class QuestTab(QWidget):
     def refresh(self):
         self.timer.stop()
         self._set_rows(questdb.search(self.conn, self.search_box.text().strip(), self.type_box.currentData(),
-                                      self.city_box.currentData(), self.skill_box.currentData()))
+                                      self.city_box.currentData(), self.skill_box.currentData(),
+                                      self.reward_box.text().strip()))
 
     def _set_rows(self, rows):
         self.model.set_rows(rows)

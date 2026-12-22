@@ -44,6 +44,10 @@ c = Clear Track History
 l = Lock to new game instance
 f = Follow ship on or off
 
+Right-click the map to add a marker (it shows its longitude and latitude and is remembered), copy the coordinates under the pointer, remove a marker or clear them all.
+
+The **Personal** tab shows how much you have done, with two charts: the quests you ticked as Done (Adventure, Merchant, Maritime, Dungeons, Treasure Hunt, Royal Order) and the landing points you ticked as Visited. Quests can also be searched by reward.
+
 The colours of the yellow direction line and the pink view line can be changed in Settings.
 
 "Follow ship" keeps your ship in the middle of the map; dragging the map or showing a pin pauses it until you press r or f. "Show travel trail" hides or shows the blue line of where you have been. Both are in Settings.
