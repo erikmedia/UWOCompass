@@ -43,6 +43,10 @@ data/*
 !data/land.json
 !data/quests.db
 !data/aides.json
+!data/shipbuild.json
+!data/ships.json
+!data/recipes.json
+/ships.json*
 UWOCompass.state
 quests_done.json*
 aide_tiers.json*

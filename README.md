@@ -46,7 +46,13 @@ f = Follow ship on or off
 
 Right-click the map to add a marker (it shows its longitude and latitude and is remembered), copy the coordinates under the pointer, remove a marker or clear them all.
 
+The **Ship List** tab lists every ship and its stats. **Check for ship updates** fetches the newest list; the app only does so when you press it.
+
+The **Recipe Books** tab shows where each book comes from and what it makes. Search by book, recipe, ingredient, product or town.
+
 The **Personal** tab shows how much you have done, with two charts: the quests you ticked as Done (Adventure, Merchant, Maritime, Dungeons, Treasure Hunt, Royal Order) and the landing points you ticked as Visited. Quests can also be searched by reward.
+
+The **Ship Builder** tab estimates free-style shipbuilding: pick a ship, hull material and parts, and see the expected stats and their range. It also adds up Shipbuilding rank boosts and shows the skill proficiency an order gives with a charm.
 
 The colours of the yellow direction line and the pink view line can be changed in Settings.
 
@@ -98,3 +104,15 @@ Run the tests with `python -m unittest discover tests`.
 - The quest and aide data belong to their authors and are not covered by the GPL. If you are an author and want yours removed or credited differently, open an issue.
 - Landing point text in `data/land.json` from the [Uncharted Waters Wiki](https://unchartedwaters.fandom.com/wiki/Land_Areas), [CC-BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), reformatted into JSON; that file stays under the same licence.
 - Uncharted Waters Online belongs to its owners; this is an unofficial fan tool.
+
+## Updating the data
+
+| What | How |
+| --- | --- |
+| Ship list, ship builder, recipe books | `python update_data.py` |
+| Quests | `python build_db.py` |
+| Landing points | `python build_land.py` |
+| Aides | `python build_aides.py` |
+| Rank boosts and charms | edit `BOOSTS` and `CHARMS` in `ship_calc.py` |
+
+Then run the tests, raise `VERSION` in `app.py` and publish a release; players get it through **Update now**. To try new data without rebuilding, put the file in a `data` folder next to the app. Players can fetch a newer ship list themselves with **Check for ship updates**.

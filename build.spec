@@ -15,7 +15,7 @@ def keep(entries):
 
 a = Analysis(["app.py"],
              datas=[(name, ".") for name in ("map.png", "BlueBlackMap.png", "nums.bmp", "icon.ico",
-                                             "UWOCompass.ini", "LICENSE")] + [("data/" + name, "data") for name in ("land.json", "quests.db", "aides.json")],
+                                             "UWOCompass.ini", "LICENSE")] + [("data/" + name, "data") for name in ("land.json", "quests.db", "aides.json", "shipbuild.json", "ships.json", "recipes.json")],
              excludes=["PIL._avif", "PIL.AvifImagePlugin", "PySide6.QtNetwork"])
 a.binaries, a.datas = keep(a.binaries), keep(a.datas)
 pyz = PYZ(a.pure)

@@ -5,15 +5,18 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMainWindow, QTabWidget
 
 from aides_tab import AidesTab
+from builder_tab import BuilderTab
 from land_tab import LandTab
 from map_tab import MapTab
 from personal_tab import PersonalTab
 from paths import APP_DIR, find, restore_library_path
 from quest_tab import QuestTab
 from settings_tab import SettingsTab
+from recipes_tab import RecipesTab
+from ships_tab import ShipsTab
 from updater import Updater, clean_up, latest, target
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 REPO = "erikmedia/UWOCompass"
 
 
@@ -39,6 +42,12 @@ class MainWindow(QMainWindow):
         land.pinRequested.connect(self.show_pin)
         self.quests.routeRequested.connect(self.show_route)
         self.map.landRequested.connect(lambda name: (self.tabs.setCurrentWidget(land), land.select_point(name)))
+        self.builder = BuilderTab(find(APP_DIR, "data/shipbuild.json"))
+        self.tabs.addTab(self.builder, "Ship Builder")
+        self.ships = ShipsTab(find(APP_DIR, "data/ships.json"), APP_DIR / "ships.json")
+        self.tabs.addTab(self.ships, "Ship List")
+        self.recipes = RecipesTab(find(APP_DIR, "data/recipes.json"))
+        self.tabs.addTab(self.recipes, "Recipe Books")
         self.tabs.addTab(PersonalTab(self.quests, land), "Personal")
         self.updater = Updater(self, VERSION, REPO)
         self.tabs.addTab(SettingsTab(self.map, VERSION, REPO, self.updater), "Settings")
@@ -71,7 +80,8 @@ if __name__ == "__main__":
     window = MainWindow()
     if "--selftest" in sys.argv:  # build check: packed images load; on Windows, pywin32 is packed
         loaded = (window.tabs.widget(2).points and hasattr(window.quests, "places")
-                  and hasattr(window.aides, "table"))  # the packed data opened
+                  and hasattr(window.aides, "table") and hasattr(window.builder, "table")
+                  and window.ships.data and hasattr(window.recipes, "table"))  # the packed data opened
         ok = window.map.load_error is None and bool(loaded) and (
             sys.platform != "win32" or window.map.game.backend.problem() is None)
         window.close()
